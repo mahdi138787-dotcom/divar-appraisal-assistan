@@ -1,0 +1,611 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#173b32">
+<title>دستیار جامع کارشناسی املاک | نسخه ۱۵</title>
+<style>
+:root{font-family:Tahoma,Arial,sans-serif;color:#18231f;background:#f4f6f4}
+*{box-sizing:border-box}body{margin:0}header{background:#173b32;color:#fff;padding:22px 16px}
+h1{font-size:24px;margin:0 0 8px}header p{font-size:13px;line-height:1.9;margin:0;color:#dbe9e2}
+main{max-width:760px;margin:18px auto;padding:0 12px}.panel{background:#fff;border:1px solid #e0e7e2;border-radius:14px;padding:16px;margin-bottom:14px;box-shadow:0 2px 10px #14271a0a}
+h2{font-size:21px;font-weight:700;line-height:1.7;margin:0 0 14px}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}
+label{display:block;font-size:15px;font-weight:600;color:#42534a;margin-bottom:6px}input,select{width:100%;padding:12px;border:1px solid #cbd6cf;border-radius:9px;font:16px Tahoma;background:#fff;color:#18231f}
+.full{grid-column:1/-1}.checks{display:flex;gap:18px;flex-wrap:wrap;margin-top:8px}.checks label{display:flex;align-items:center;gap:7px;margin:0;font-size:15px}.checks input{width:auto}
+button{border:0;border-radius:10px;padding:13px 16px;font: bold 16px Tahoma;cursor:pointer}
+.primary{background:#176b4d;color:#fff;width:100%;margin-top:14px}.secondary{background:#e8f0eb;color:#174b36}
+button:disabled{opacity:.55;cursor:wait}.muted{color:#637168;font-size:14px;line-height:1.9}.status{white-space:pre-wrap;font-size:15px;line-height:1.9;margin-top:10px}
+.ad{border-top:1px solid #e8eee9;padding:13px 0}.ad:first-child{border-top:0}.ad h3{font-size:16px;line-height:1.8;margin:0 0 6px}.price{font-weight:bold;color:#176b4d;font-size:17px}.meta{font-size:14px;color:#53645a;line-height:2}.ad a{color:#176b4d;font-size:14px}.pill{display:inline-block;background:#fff2d8;color:#77520b;border-radius:20px;padding:3px 8px;font-size:11px;margin:3px 0}
+.statgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.stat{background:#f1f6f2;border-radius:9px;padding:10px;text-align:center}.stat b{display:block;font-size:15px;color:#174b36}.stat span{font-size:13px;color:#607067}
+@media(max-width:480px){.grid{grid-template-columns:1fr}.full{grid-column:auto}.statgrid{grid-template-columns:repeat(2,1fr)}}
+.suggestions{border:1px solid #d5dfd8;border-radius:9px;margin-top:5px;overflow:hidden;background:#fff;max-height:220px;overflow-y:auto}.suggestions button{display:block;width:100%;text-align:right;background:#fff;border-radius:0;padding:10px;border-bottom:1px solid #edf1ed;font-weight:normal}.suggestions button:active{background:#e8f0eb}
+#mapWrap{margin-top:10px}
+</style>
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/persian-datepicker@1.2.0/dist/css/persian-datepicker.min.css">
+</head>
+<body>
+<header><h1>دستیار جامع کارشناسی املاک</h1><p>جستجوی انواع املاک از دیوار و مشاهده شاخص‌های قیمتی نمونه آگهی‌ها</p></header>
+<main>
+<section class="panel">
+<h2>مشخصات جستجو</h2>
+<div class="grid">
+<div><label for="propertyGroup">گروه اصلی ملک</label>
+<select id="propertyGroup">
+<option value="" selected>انتخاب گروه ملک</option><option value="residential">فروش مسکونی</option>
+<option value="commercial">فروش اداری و تجاری</option>
+</select></div>
+<div><label for="propertyType">نوع دقیق ملک</label>
+<select id="propertyType" aria-label="انتخاب نوع دقیق ملک"><option value="" selected>ابتدا گروه اصلی ملک را انتخاب کنید</option></select></div>
+<div><label for="city">انتخاب شهر</label><input id="city" list="cityOptions" value="" autocomplete="off" placeholder="شهر را جستجو یا انتخاب کنید"><datalist id="cityOptions"><option value="تهران"></option><option value="کرج"></option><option value="مشهد"></option><option value="اصفهان"></option><option value="شیراز"></option><option value="تبریز"></option><option value="قم"></option><option value="اهواز"></option><option value="رشت"></option><option value="کرمانشاه"></option><option value="ارومیه"></option><option value="زاهدان"></option><option value="همدان"></option><option value="یزد"></option><option value="بندرعباس"></option><option value="قزوین"></option><option value="ساری"></option><option value="گرگان"></option><option value="اردبیل"></option><option value="خرم‌آباد"></option><option value="سنندج"></option><option value="بوشهر"></option><option value="ایلام"></option><option value="شهرکرد"></option><option value="بیرجند"></option><option value="سمنان"></option><option value="زنجان"></option><option value="یاسوج"></option><option value="اراک"></option><option value="کاشان"></option><option value="آمل"></option><option value="بابل"></option><option value="قائم‌شهر"></option><option value="دزفول"></option><option value="آبادان"></option><option value="خرمشهر"></option><option value="کیش"></option><option value="قشم"></option><option value="مراغه"></option><option value="مرند"></option><option value="نیشابور"></option><option value="سبزوار"></option><option value="کاشمر"></option><option value="رفسنجان"></option><option value="سیرجان"></option><option value="نجف‌آباد"></option><option value="خمینی‌شهر"></option><option value="شاهین‌شهر"></option><option value="ملارد"></option><option value="شهریار"></option><option value="قدس"></option><option value="اندیشه"></option><option value="پردیس"></option><option value="پرند"></option></datalist></div>
+<div class="full"><label for="district">محله</label><input id="district" autocomplete="off" placeholder="نام محله را تایپ کنید؛ مثلاً یوسف‌آباد"><div id="districtSuggestions" class="suggestions" hidden></div><p class="muted">نام محله را وارد کنید و یکی از پیشنهادهای دیوار را انتخاب کنید؛ یا روی نقشه نقطه‌ای از محله را لمس کنید.</p><input id="selectedDistrictId" type="hidden"></div>
+<div class="full"><button type="button" class="secondary" id="toggleMap">انتخاب محله روی نقشه</button><div id="mapWrap" hidden><p class="muted">روی نقشه تهران نقطه‌ای داخل محله موردنظر را لمس کنید. سپس پیشنهادهای منطبق با محدوده دیوار نمایش داده می‌شوند؛ برای اعمال فیلتر، یک پیشنهاد را انتخاب کنید.</p><div id="districtMap" style="height:300px;border-radius:12px;overflow:hidden;border:1px solid #cbd6cf"></div><div id="mapStatus" class="status" aria-live="polite"></div></div></div>
+<div><label for="minArea">حداقل متراژ (متر)</label><input id="minArea" type="number" placeholder="اختیاری"></div>
+<div><label for="maxArea">حداکثر متراژ (متر)</label><input id="maxArea" type="number" placeholder="اختیاری"></div>
+<div><label for="minAge">حداقل سن بنا (سال)</label><input id="minAge" type="number" placeholder="اختیاری"></div>
+<div><label for="maxAge">حداکثر سن بنا (سال)</label><input id="maxAge" type="number" placeholder="اختیاری"></div>
+<div><label for="minP">حداقل قیمت هر متر (تومان)</label><input id="minP" type="number" placeholder="اختیاری"></div>
+<div><label for="maxP">حداکثر قیمت هر متر (تومان)</label><input id="maxP" type="number" placeholder="اختیاری"></div>
+<div id="roomsWrap"><label for="rooms">تعداد اتاق</label><select id="rooms"><option value="" selected>انتخاب نشده</option><option>یک</option><option>دو</option><option>سه</option><option>چهار</option><option>بیشتر</option></select></div>
+<div><label for="limit">تعداد آگهی</label><select id="limit"><option value="" selected>انتخاب نشده</option><option>10</option><option>20</option><option>30</option></select></div>
+<div class="full"><label for="adDateRange">بازه زمانی انتشار آگهی</label>
+<select id="adDateRange">
+<option value="" selected>بدون محدودیت زمانی</option>
+<option value="7">۷ روز اخیر</option>
+<option value="30">یک ماه اخیر</option>
+<option value="90">سه ماه اخیر</option>
+<option value="180">شش ماه اخیر</option>
+<option value="365">یک سال اخیر</option>
+<option value="custom">تعیین تاریخ شروع و پایان</option>
+</select>
+<div id="customDateWrap" class="grid" hidden style="margin-top:10px">
+<div><label for="adDateFrom">از تاریخ</label><input id="adDateFrom" type="text" inputmode="numeric" autocomplete="off" placeholder="۱۴۰۵/۰۱/۰۱" aria-label="تاریخ شروع شمسی"></div>
+<div><label for="adDateTo">تا تاریخ</label><input id="adDateTo" type="text" inputmode="numeric" autocomplete="off" placeholder="۱۴۰۵/۱۲/۲۹" aria-label="تاریخ پایان شمسی"></div>
+</div>
+<p class="muted">تاریخ‌های سفارشی را به تقویم شمسی و با قالب سال/ماه/روز وارد کنید. بازه زمانی پس از دریافت آگهی‌ها و بر اساس زمان انتشار اعلام‌شده در کارت دیوار اعمال می‌شود؛ اگر زمان آگهی در پاسخ موجود نباشد، آن مورد در فیلتر تاریخ قابل تأیید نیست.</p>
+</div>
+</div>
+<div class="checks">
+<label><input id="parking" type="checkbox"> پارکینگ</label>
+<label><input id="elevator" type="checkbox"> آسانسور</label>
+<label><input id="warehouse" type="checkbox"> انباری</label>
+</div>
+<button class="primary" id="searchBtn">جستجوی آگهی‌ها در دیوار</button>
+<div class="status" id="status" aria-live="polite">برای شروع، جستجو را بزنید. اتصال از طریق سرور عمومی پروژه Divar MCP انجام می‌شود.</div>
+</section>
+<section class="panel" autocomplete="off">
+<h2>مشخصات ملک مورد ارزیابی</h2>
+<p class="muted">مشخصات ملک موضوع کارشناسی را وارد کنید تا با آگهی‌های مشابه مقایسه شود.</p>
+<div class="grid">
+<div><label for="subjectArea">متراژ ملک (مترمربع)</label><input id="subjectArea" type="number"></div>
+<div id="subjectAgeWrap"><label for="subjectAge">سن بنا (سال)</label><input id="subjectAge" type="number"></div>
+<div id="subjectFloorWrap"><label for="subjectFloor">طبقه واحد</label><input id="subjectFloor" type="number"></div>
+<div id="subjectFloorsWrap"><label for="subjectFloors">تعداد طبقات ساختمان</label><input id="subjectFloors" type="number"></div>
+<div id="subjectDirectionWrap"><label for="subjectDirection">جهت ملک</label><select id="subjectDirection"><option value="" selected>انتخاب نشده</option><option>شمالی</option><option>جنوبی</option><option>شرقی</option><option>غربی</option></select></div>
+<div id="subjectConditionWrap"><label for="subjectCondition">وضعیت کلی</label><select id="subjectCondition"><option value="" selected>انتخاب نشده</option><option>معمولی</option><option>بازسازی‌شده</option><option>نیازمند بازسازی</option><option>لوکس</option></select></div>
+<div id="landSubjectFields" class="full" hidden><div class="grid">
+<div><label for="subjectFrontage">عرض بر (متر)</label><input id="subjectFrontage" type="number" step="0.1"></div>
+<div><label for="subjectAccess">وضعیت دسترسی</label><select id="subjectAccess"><option value="" selected>انتخاب نشده</option><option>گذر معمولی</option><option>گذر عریض</option><option>برِ خیابان اصلی</option><option>کوچه باریک</option></select></div>
+<div><label for="subjectZoning">وضعیت کاربری / تراکم</label><input id="subjectZoning"></div>
+<div><label for="subjectDeed">وضعیت سند</label><select id="subjectDeed"><option value="" selected>انتخاب نشده</option><option>شش‌دانگ</option><option>مشاعی</option><option>قولنامه‌ای</option><option>نامشخص</option></select></div>
+</div></div>
+</div>
+<div class="checks">
+<label id="subjectParkingWrap"><input id="subjectParking" type="checkbox"> پارکینگ</label>
+<label id="subjectElevatorWrap"><input id="subjectElevator" type="checkbox"> آسانسور</label>
+<label id="subjectWarehouseWrap"><input id="subjectWarehouse" type="checkbox"> انباری</label>
+</div>
+</section>
+<section class="panel">
+<h2>تعدیلات کارشناسی ملک</h2>
+<p class="muted">درصد هر عامل را با توجه به تفاوت ملک موضوع ارزیابی با مجموعه املاک مقایسه‌ای وارد کنید. عدد مثبت یعنی افزایش ارزش ملک موضوع ارزیابی نسبت به نمونه‌ها؛ عدد منفی یعنی کاهش ارزش. اگر تفاوتی وجود ندارد، صفر بگذارید. این درصدها باید مستند به بررسی کارشناس باشند.</p>
+<div class="grid">
+<div id="adjAgeWrap"><label for="adjAge">تعدیل سن بنا (%)</label><input id="adjAge" type="number" step="0.5" value="0"></div>
+<div id="adjFloorWrap"><label for="adjFloor">تعدیل طبقه و موقعیت طبقه (%)</label><input id="adjFloor" type="number" step="0.5" value="0"></div>
+<div id="adjDirectionWrap"><label for="adjDirection">تعدیل جهت و نورگیری (%)</label><input id="adjDirection" type="number" step="0.5" value="0"></div>
+<div id="adjConditionWrap"><label for="adjCondition">تعدیل کیفیت و وضعیت داخلی (%)</label><input id="adjCondition" type="number" step="0.5" value="0"></div>
+<div id="adjParkingWrap"><label for="adjParking">تعدیل پارکینگ (%)</label><input id="adjParking" type="number" step="0.5" value="0"></div>
+<div id="adjElevatorWrap"><label for="adjElevator">تعدیل آسانسور (%)</label><input id="adjElevator" type="number" step="0.5" value="0"></div>
+<div id="adjWarehouseWrap"><label for="adjWarehouse">تعدیل انباری (%)</label><input id="adjWarehouse" type="number" step="0.5" value="0"></div>
+<div><label for="adjLocation">تعدیل موقعیت دقیق و دسترسی (%)</label><input id="adjLocation" type="number" step="0.5" value="0"></div>
+<div id="landAdjustmentFields" class="full" hidden><div class="grid">
+<div><label for="adjFrontage">تعدیل عرض بر (%)</label><input id="adjFrontage" type="number" step="0.5" value="0"></div>
+<div><label for="adjAccess">تعدیل دسترسی و عرض گذر (%)</label><input id="adjAccess" type="number" step="0.5" value="0"></div>
+<div><label for="adjZoning">تعدیل کاربری و تراکم (%)</label><input id="adjZoning" type="number" step="0.5" value="0"></div>
+<div><label for="adjDeed">تعدیل وضعیت سند (%)</label><input id="adjDeed" type="number" step="0.5" value="0"></div>
+</div></div>
+<div class="full"><label for="adjOther">تعدیل سایر عوامل موجه و مستند (%)</label><input id="adjOther" type="number" step="0.5" value="0"></div>
+</div>
+<p class="muted">روش محاسبه در این نسخه: جمع جبری درصدهای واردشده و اعمال آن بر نرخ میانه و چارک‌های اول و سوم قیمت هر مترمربع نمونه‌ها. این روش ابزار محاسباتی است؛ انتخاب درصدها و احراز قابلیت مقایسه بر عهده کارشناس است. از دوباره‌شماری یک عامل در چند ردیف خودداری کنید.</p>
+</section>
+<section class="panel" id="marketPanel" hidden><h2>خلاصه قیمت نمونه آگهی‌ها</h2><div id="market"></div></section>
+<section class="panel" id="valuationPanel" hidden><h2>برآورد اولیه ملک مورد ارزیابی</h2><p class="muted">پس از جستجوی آگهی‌ها، متراژ و درصد تعدیلات را وارد یا اصلاح کنید و محاسبه را دوباره انجام دهید.</p><button class="secondary" id="recalcBtn" type="button">محاسبه / به‌روزرسانی برآورد</button><div id="valuation"></div></section>
+<section class="panel" id="resultsPanel" hidden><h2>آگهی‌های پیدا شده</h2><div id="results"></div><button class="secondary" id="copyBtn">کپی خلاصه نتایج</button></section>
+<section class="panel">
+<h2>نکات مهم کارشناسی</h2>
+<p class="muted">فیلترهای قابل اعمال با توجه به دسته انتخابی ملک متفاوت‌اند؛ اگر سرور دیوار فیلتری را برای یک دسته پشتیبانی نکند، آن را در پیام نتیجه اعلام می‌کند. قیمت‌های نمایش‌داده‌شده، قیمت پیشنهادی فروشنده در آگهی هستند و لزوماً قیمت معامله قطعی نیستند. میانه و چارک‌ها فقط خلاصه نمونه آگهی‌های بازیابی‌شده‌اند، نه نظریه کارشناسی. قبل از استفاده در گزارش، مشخصات هر ملک، تاریخ آگهی، موقعیت دقیق، وضعیت سند و قابلیت مقایسه را جداگانه بررسی کنید.</p>
+</section>
+</main>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/jquery@3.7.1/dist/jquery.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/persian-date@1.1.0/dist/persian-date.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/persian-datepicker@1.2.0/dist/js/persian-datepicker.min.js"></script>
+<script>
+const ENDPOINT="https://divar-mcp.mmdju2.workers.dev/mcp";
+let lastText="";
+let lastSearchData=null;
+let lastDetailCards=[];
+const $=id=>document.getElementById(id);
+if(window.jQuery&&window.jQuery.fn.persianDatepicker){
+  window.jQuery("#adDateFrom, #adDateTo").persianDatepicker({format:"YYYY/MM/DD",autoClose:true,initialValue:false,observer:true,calendar:{persian:{locale:"fa"}}});
+}
+function showStatus(s){$("status").textContent=s}
+function parseRpcResponse(text){
+  const trimmed=String(text||"").trim();
+  if(!trimmed) throw new Error("پاسخ خالی از سرور دریافت شد.");
+  const lines=trimmed.split(/\r?\n/);
+  const payloads=lines.filter(line=>line.startsWith("data:")).map(line=>line.slice(5).trim()).filter(Boolean);
+  if(payloads.length){
+    for(const payload of payloads.reverse()){
+      try{return JSON.parse(payload)}catch(e){}
+    }
+    throw new Error("پاسخ دریافتی از سرور قابل تبدیل به JSON نبود.");
+  }
+  try{return JSON.parse(trimmed)}catch(e){
+    throw new Error("قالب پاسخ سرور قابل خواندن نیست: "+trimmed.slice(0,180));
+  }
+}
+let rpcSequence=900;
+async function rpc(method,params={},id){
+  const requestId=id??(++rpcSequence);
+  const res=await fetch(ENDPOINT,{
+    method:"POST",
+    headers:{"Content-Type":"application/json","Accept":"application/json, text/event-stream","Cache-Control":"no-cache"},
+    body:JSON.stringify({jsonrpc:"2.0",id:requestId,method,params}),
+    signal:AbortSignal.timeout(60000)
+  });
+  const body=await res.text();
+  if(!res.ok) throw new Error("خطای ارتباط با سرور ("+res.status+"): "+body.slice(0,350));
+  const packet=parseRpcResponse(body);
+  if(packet.error) throw new Error("MCP "+method+" (کد "+(packet.error.code??"نامشخص")+"): "+(packet.error.message||"خطای MCP"));
+  if(packet.id!==undefined && String(packet.id)!==String(requestId)) throw new Error("شناسه پاسخ سرور با درخواست مطابقت ندارد.");
+  return packet.result;
+}
+let initialized=false;
+async function ensureInitialized(){
+  if(initialized)return;
+  const init=await rpc("initialize",{
+    protocolVersion:"2024-11-05",
+    capabilities:{},
+    clientInfo:{name:"divar-appraisal-assistant",version:"1.2.0"}
+  },900);
+  if(!init?.serverInfo) throw new Error("پاسخ راه‌اندازی سرور معتبر نیست.");
+  await rpc("notifications/initialized",{},901);
+  const listed=await rpc("tools/list",{},902);
+  const names=(listed?.tools||[]).map(t=>t.name);
+  if(!names.includes("search_ads")) throw new Error("سرور متصل شد، اما ابزار search_ads در فهرست نیست. ابزارهای موجود: "+(names.join("، ")||"هیچ‌کدام"));
+  initialized=true;
+}
+async function callTool(name,args,id){
+  await ensureInitialized();
+  const result=await rpc("tools/call",{name,arguments:args},id);
+  if(result?.isError) throw new Error((result.content||[]).map(x=>x.text||"").join("\\n")||"اجرای ابزار ناموفق بود.");
+  const content=(result?.content||[]).filter(x=>x.type==="text").map(x=>x.text).join("\\n");
+  if(!content) return result?.structuredContent||result;
+  try{return JSON.parse(content)}catch(e){return {raw:content,message:content}}
+}
+function toman(n){if(n===null||n===undefined||n==="")return "اعلام نشده";return Number(n).toLocaleString("fa-IR")+" تومان"}
+function safe(v){return String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+function addIf(obj,key,val){if(val!==""&&val!==null&&val!==undefined)obj[key]=val}
+const categoryOptions={
+ residential:[
+  ["apartment-sell","آپارتمان"],
+  ["house-villa-sell","خانه و ویلا"],
+  ["plot-old","زمین و ملک کلنگی"]
+ ],
+ commercial:[
+  ["office-sell","دفتر کار، اتاق اداری و مطب"],
+  ["shop-sell","مغازه و غرفه"],
+  ["commercial-sell","واحد تجاری"],
+  ["industry-agriculture-business-sell","صنعتی، کشاورزی و تجاری"]
+ ]
+};
+function updateSubtypes(reset=true){
+ const group=$("propertyGroup").value;
+ const select=$("propertyType");
+ const previous=reset?"":select.value;
+ const options=categoryOptions[group]||[];
+ select.disabled=true;
+ select.innerHTML="";
+ const placeholder=document.createElement("option");
+ placeholder.value="";
+ placeholder.textContent=options.length?"نوع دقیق ملک را انتخاب کنید":"ابتدا گروه اصلی ملک را انتخاب کنید";
+ select.appendChild(placeholder);
+ options.forEach(([value,label])=>{
+  const option=document.createElement("option");
+  option.value=value;
+  option.textContent=label;
+  select.appendChild(option);
+ });
+ select.disabled=options.length===0;
+ if(options.some(([value])=>value===previous))select.value=previous;
+ syncTypeFields();
+ syncSubjectFields();
+}
+
+function syncTypeFields(){
+ const type=$("propertyType").value;
+ const residentialApartment=type==="apartment-sell";
+ const buildingTypes=["apartment-sell","house-villa-sell","office-sell","shop-sell"];
+ const buildingAmenities=["apartment-sell","house-villa-sell","office-sell"];
+ $("roomsWrap").hidden = !residentialApartment;
+ $("minAge").parentElement.hidden = !buildingTypes.includes(type);
+ $("maxAge").parentElement.hidden = !buildingTypes.includes(type);
+ $("parking").parentElement.hidden = !buildingAmenities.includes(type);
+ $("elevator").parentElement.hidden = !buildingAmenities.includes(type);
+ $("warehouse").parentElement.hidden = !buildingAmenities.includes(type);
+}
+
+function syncSubjectFields(){
+ const type=$("propertyType").value;
+ const isLand=type==="plot-old";
+ const isBuilding=["apartment-sell","house-villa-sell","office-sell","shop-sell","commercial-sell","industry-agriculture-business-sell"].includes(type);
+ ["subjectAgeWrap","subjectFloorWrap","subjectFloorsWrap","subjectDirectionWrap","subjectConditionWrap","subjectParkingWrap","subjectElevatorWrap","subjectWarehouseWrap"].forEach(id=>$(id).hidden=isLand);
+ $("landSubjectFields").hidden=!isLand;
+ $("landAdjustmentFields").hidden=!isLand;
+ ["adjAgeWrap","adjFloorWrap","adjDirectionWrap","adjConditionWrap","adjParkingWrap","adjElevatorWrap","adjWarehouseWrap"].forEach(id=>$(id).hidden=isLand);
+ const title=$("subjectArea").closest(".panel").querySelector("h2");
+ const intro=$("subjectArea").closest(".panel").querySelector("p");
+ if(isLand){title.textContent="مشخصات زمین / ملک کلنگی مورد ارزیابی";intro.textContent="برای زمین و ملک کلنگی، مساحت، عرض بر، دسترسی، کاربری و وضعیت سند را وارد کنید.";}
+ else if(type==="office-sell"||type==="shop-sell"||type==="commercial-sell"||type==="industry-agriculture-business-sell"){title.textContent="مشخصات ملک اداری / تجاری مورد ارزیابی";intro.textContent="مشخصات متناسب با نوع ملک را وارد کنید؛ فیلدهای ساختمانی برای املاک ساختمانی نمایش داده می‌شوند.";}
+ else {title.textContent="مشخصات ملک مسکونی مورد ارزیابی";intro.textContent="مشخصات ملک موضوع کارشناسی را وارد کنید تا با آگهی‌های مشابه مقایسه شود.";}
+}
+
+$("city").addEventListener("input",()=>{$("selectedDistrictId").value="";});
+const groupSelect=$("propertyGroup");
+const refreshSubtypes=()=>updateSubtypes(true);
+groupSelect.addEventListener("change",refreshSubtypes);
+groupSelect.addEventListener("input",refreshSubtypes);
+groupSelect.onchange=refreshSubtypes;
+$("propertyType").addEventListener("change",()=>{syncTypeFields();syncSubjectFields();});
+updateSubtypes(false);
+function clearSubjectPropertyFields(){
+ const panel=$("subjectArea").closest(".panel");
+ panel.querySelectorAll("input").forEach(el=>{
+  if(el.type==="checkbox"||el.type==="radio")el.checked=false;
+  else el.value="";
+  el.setAttribute("autocomplete","off");
+  el.setAttribute("value","");
+ });
+ panel.querySelectorAll("select").forEach(el=>{el.selectedIndex=0;});
+}
+clearSubjectPropertyFields();
+window.addEventListener("pageshow",()=>{clearSubjectPropertyFields();requestAnimationFrame(clearSubjectPropertyFields);});
+syncSubjectFields();
+$("propertyType").addEventListener("change",syncSubjectFields);
+$("propertyGroup").addEventListener("change",syncSubjectFields);
+
+$("adDateRange").addEventListener("change",()=>{
+ $("customDateWrap").hidden=$("adDateRange").value!=="custom";
+});
+function buildArgs(){
+ const type=$("propertyType").value;
+ const a={};
+ if(type)a.category=type;
+ const city=$("city").value.trim();
+ if(city)a.city=city;
+ const districtId=$("selectedDistrictId").value;
+ const districtText=$("district").value.trim();
+ if(districtId)a.districts=[districtId];
+ else if(districtText)a.query=districtText;
+ const limit=$("limit").value;
+ if(limit)a.limit=Number(limit);
+ if(type)a.sort="newest";
+ const minArea=$("minArea").value.trim(), maxArea=$("maxArea").value.trim();
+ if(minArea!=="")a.min_size_sqm=Number(minArea);
+ if(maxArea!=="")a.max_size_sqm=Number(maxArea);
+ if(["apartment-sell","house-villa-sell","office-sell","shop-sell"].includes(type)){
+  const minAge=$("minAge").value.trim(), maxAge=$("maxAge").value.trim();
+  if(minAge!=="")a.min_building_age_years=Number(minAge);
+  if(maxAge!=="")a.max_building_age_years=Number(maxAge);
+ }
+ const minP=$("minP").value.trim(), maxP=$("maxP").value.trim();
+ if(minP!=="")a.min_price_per_sqm_toman=Number(minP);
+ if(maxP!=="")a.max_price_per_sqm_toman=Number(maxP);
+ if(type==="apartment-sell" && $("rooms").value)a.rooms=[$("rooms").value];
+ if(["apartment-sell","office-sell"].includes(type)){
+  if($("parking").checked)a.parking=true;
+  if($("elevator").checked)a.elevator=true;
+  if($("warehouse").checked)a.warehouse=true;
+ }
+ return a;
+}
+function numericValue(v){
+ if(v===null||v===undefined||v==="")return null;
+ if(typeof v==="number"&&Number.isFinite(v))return v;
+ const str=String(v).replace(/[۰-۹]/g,d=>"۰۱۲۳۴۵۶۷۸۹".indexOf(d)).replace(/[٠-٩]/g,d=>"٠١٢٣٤٥٦٧٨٩".indexOf(d)).replace(/[٬,،]/g,"");
+ const m=str.match(/[\d]+(?:\.[\d]+)?/);
+ return m?Number(m[0]):null;
+}
+function findArea(ad){
+ const direct=[ad.area_sqm,ad.area,ad.size_sqm,ad.size,ad.metraj,ad.sqm,ad.square_meters,ad.building_area,ad.land_area];
+ for(const v of direct){const n=numericValue(v);if(n>0&&n<100000)return n;}
+ const specs=Array.isArray(ad.specs)?ad.specs:(Array.isArray(ad.attributes)?ad.attributes:(Array.isArray(ad.details)?ad.details:[]));
+ for(const spec of specs){
+  const label=String(spec.label||spec.key||spec.title||spec.name||"").replace(/\s/g,"");
+  if(["متراژ","زیربنا","مساحت","مساحتزمین","متراژزمین","مساحتکل"].some(k=>label.includes(k))){
+   const n=numericValue(spec.value??spec.text??spec.display_value);
+   if(n>0&&n<100000)return n;
+  }
+ }
+ const title=String(ad.title||"");
+ const patterns=[/(\\d{2,5})\\s*متر/,/(\\d{2,5})\\s*مترمربع/];
+ for(const re of patterns){const m=title.match(re);if(m){const n=numericValue(m[1]);if(n>0&&n<100000)return n;}}
+ return null;
+}
+function findTotalPrice(ad){
+ const fields=[ad.price_toman,ad.total_price_toman,ad.price,ad.total_price,ad.price_value,ad.amount_toman];
+ for(const v of fields){const n=numericValue(v);if(n>0)return n;}
+ return null;
+}
+function collectBatchAds(batch){
+ if(Array.isArray(batch))return batch;
+ for(const k of ["ads","items","results","details","data"])if(Array.isArray(batch?.[k]))return batch[k];
+ if(batch&&typeof batch==="object"){
+  const vals=Object.values(batch);
+  if(vals.length&&vals.every(x=>x&&typeof x==="object"))return vals;
+ }
+ return [];
+}
+function fmtDateAgo(v){return v||"زمان آگهی در داده دریافتی موجود نیست";}
+function persianDigitsToLatin(value){
+ return String(value??"").replace(/[۰-۹]/g,d=>"۰۱۲۳۴۵۶۷۸۹".indexOf(d)).replace(/[٠-٩]/g,d=>"٠١٢٣٤٥٦٧٨٩".indexOf(d));
+}
+function relativeAdDate(value,now=new Date()){
+ const raw=persianDigitsToLatin(value).toLowerCase().replace(/ي/g,"ی").replace(/ك/g,"ک").trim();
+ if(!raw)return null;
+ if(/امروز|لحظاتی پیش|همین الان|دقایقی پیش|چند دقیقه پیش/.test(raw))return now;
+ if(/دیروز/.test(raw))return new Date(now.getTime()-86400000);
+ const m=raw.match(/(\d+(?:\.\d+)?)\s*(ثانیه|دقیقه|ساعت|روز|هفته|ماه|سال)/);
+ if(!m)return null;
+ const n=Number(m[1]),unit=m[2];
+ const days=unit==="ثانیه"?n/86400:unit==="دقیقه"?n/1440:unit==="ساعت"?n/24:unit==="روز"?n:unit==="هفته"?n*7:unit==="ماه"?n*30.4375:n*365.25;
+ return new Date(now.getTime()-days*86400000);
+}
+function jalaliToGregorianDate(value,endOfDay=false){
+ const raw=persianDigitsToLatin(value).replace(/[.\-]/g,"/").trim();
+ if(!raw)return null;
+ const m=raw.match(/^(\d{4})\/(\d{1,2})\/(\d{1,2})$/);
+ if(!m)throw new Error("تاریخ را به شکل سال/ماه/روز شمسی وارد کنید؛ مانند ۱۴۰۵/۰۱/۱۵.");
+ let jy=Number(m[1]),jm=Number(m[2]),jd=Number(m[3]);
+ if(jm<1||jm>12||jd<1||jd>(jm<=6?31:jm<=11?30:30))throw new Error("تاریخ شمسی واردشده معتبر نیست.");
+ jy+=1595;
+ let days=-355668+(365*jy)+Math.floor(jy/33)*8+Math.floor(((jy%33)+3)/4)+jd+(jm<7?(jm-1)*31:((jm-7)*30)+186);
+ let gy=400*Math.floor(days/146097);days%=146097;
+ if(days>36524){gy+=100*Math.floor(--days/36524);days%=36524;if(days>=365)days++;}
+ gy+=4*Math.floor(days/1461);days%=1461;
+ if(days>365){gy+=Math.floor((days-1)/365);days=(days-1)%365;}
+ let gd=days+1;
+ const leap=(gy%4===0&&gy%100!==0)||gy%400===0;
+ const monthDays=[0,31,leap?29:28,31,30,31,30,31,31,30,31,30,31];
+ let gm=1;while(gm<=12&&gd>monthDays[gm]){gd-=monthDays[gm];gm++;}
+ const result=new Date(gy,gm-1,gd,endOfDay?23:0,endOfDay?59:0,endOfDay?59:0);
+ if(result.getFullYear()!==gy||result.getMonth()!==gm-1||result.getDate()!==gd)throw new Error("تاریخ شمسی واردشده معتبر نیست.");
+ const check=new Intl.DateTimeFormat("en-u-ca-persian",{year:"numeric",month:"numeric",day:"numeric"}).formatToParts(result);
+ const part=k=>Number(check.find(x=>x.type===k)?.value);
+ if(part("year")!==Number(m[1])||part("month")!==jm||part("day")!==jd)throw new Error("این روز در تقویم شمسی معتبر نیست.");
+ return result;
+}
+function getDateFilter(){
+ const mode=$("adDateRange").value;
+ if(!mode)return null;
+ const now=new Date();
+ if(mode==="custom"){
+  const from=jalaliToGregorianDate($("adDateFrom").value,false);
+  const to=jalaliToGregorianDate($("adDateTo").value,true);
+  if(from&&to&&from>to)throw new Error("تاریخ شروع نمی‌تواند بعد از تاریخ پایان باشد.");
+  if(!from&&!to)throw new Error("برای بازه سفارشی، حداقل یکی از تاریخ‌های شروع یا پایان را وارد کنید.");
+  return {from,to,label:"بازه انتخابی شمسی"};
+ }
+ return {from:new Date(now.getTime()-Number(mode)*86400000),to:now,label:mode+" روز اخیر"};
+}
+function filterAdsByDate(items){
+ const filter=getDateFilter();
+ if(!filter)return {items,filteredOut:0,unknown:0,label:""};
+ const kept=[];
+ let filteredOut=0,unknown=0;
+ for(const ad of items){
+  const date=relativeAdDate(ad.time_ago);
+  if(!date){unknown++;continue;}
+  if(filter.from&&date<filter.from){filteredOut++;continue;}
+  if(filter.to&&date>filter.to){filteredOut++;continue;}
+  kept.push(ad);
+ }
+ return {items:kept,filteredOut,unknown,label:filter.label};
+}
+function renderAds(data,details){
+ const items=data.items||[];
+ $("resultsPanel").hidden=false;
+ if(!items.length){$("results").innerHTML="<p>آگهی‌ای با این شرایط پیدا نشد. عبارت جستجو یا فیلترها را تغییر دهید.</p>";return;}
+ const enriched=items.map(x=>{
+  const d=(details||[]).find(y=>(y.token&&y.token===x.token)||(y.token_id&&y.token_id===x.token))||{};
+  const area=findArea(d)||findArea(x);
+  const total=findTotalPrice(x)||findTotalPrice(d);
+  const sqm=(area>0&&total>0)?total/area:null;
+  return {...x,...d,_area:area,_sqm:sqm,_total:total};
+ });
+ $("results").innerHTML=enriched.map(x=>{
+  const sqm=x._sqm!=null?toman(Math.round(x._sqm)):"قابل محاسبه نیست (متراژ/قیمت کامل دریافت نشد)";
+  const total=x._total!=null?toman(x._total):"توافقی / اعلام نشده";
+  const flags=x.price_is_placeholder?'<div class="pill">قیمت احتمالا صوری یا نیازمند بررسی</div>':"";
+  const url=x.url||"";
+  return `<article class="ad"><h3>${safe(x.title||"آگهی ملک")}</h3><div class="price">قیمت کل: ${safe(total)}</div><div class="price">قیمت هر مترمربع: ${safe(sqm)}</div><div class="meta">متراژ: ${safe(x._area??"نامشخص")} مترمربع · زمان آگهی: ${safe(fmtDateAgo(x.time_ago))}</div><div class="meta">محله: ${safe(x.district||"نامشخص")} · شهر: ${safe(x.city||"")}</div><div class="meta">شناسه آگهی: ${safe(x.token||"")}</div>${flags}<div><a href="${safe(url)}" target="_blank" rel="noopener">مشاهده آگهی در دیوار</a></div></article>`;
+ }).join("");
+ const rates=enriched.map(x=>x._sqm).filter(x=>Number.isFinite(x)&&x>0).sort((a,b)=>a-b);
+ const area=Number($("subjectArea").value);
+ $("valuationPanel").hidden=false;
+ if(!area||!rates.length){
+  const withArea=enriched.filter(x=>x._area>0).length;
+  const withPrice=enriched.filter(x=>x._total>0).length;
+  $("valuation").innerHTML=`<p><b>برآورد انجام نشد.</b></p><p>متراژ ملک هدف: ${area>0?safe(area+" مترمربع"):"وارد نشده"}.</p><p>از ${enriched.length} آگهی، ${withArea} مورد دارای متراژ قابل تشخیص و ${withPrice} مورد دارای قیمت کل هستند؛ اما فقط ${rates.length} مورد هم‌زمان قیمت و متراژ کافی برای محاسبه قیمت هر متر دارند.</p><p>لطفاً متراژ ملک هدف را وارد کنید. اگر تعداد آگهی‌های قابل محاسبه صفر است، جزئیات آگهی‌ها از سرور کامل دریافت نشده یا متراژ در متن/مشخصات آگهی قابل استخراج نیست.</p>`;
+ }else{
+  const median=rates.length%2?rates[(rates.length-1)/2]:(rates[rates.length/2-1]+rates[rates.length/2])/2;
+  const landMode=$("propertyType").value==="plot-old"; const activeAdjustments=landMode?["adjFrontage","adjAccess","adjZoning","adjDeed","adjLocation","adjOther"]:["adjAge","adjFloor","adjDirection","adjCondition","adjParking","adjElevator","adjWarehouse","adjLocation","adjOther"]; const sumPct=activeAdjustments.reduce((s,id)=>s+(Number($(id)?.value)||0),0);
+  const factor=1+sumPct/100;
+  const sorted=rates;
+  const q=(p)=>{const pos=(sorted.length-1)*p,lo=Math.floor(pos),hi=Math.ceil(pos);return sorted[lo]+(sorted[hi]-sorted[lo])*(pos-lo);};
+  const q1=q(.25),q3=q(.75);
+  const adjustedLow=q1*factor,adjustedMid=median*factor,adjustedHigh=q3*factor;
+  const fmtPct=(v)=>(v>0?"+":"")+v.toLocaleString("fa-IR")+"٪";
+  $("valuation").innerHTML=`<div class="statgrid"><div class="stat"><b>${safe(toman(Math.round(q1)))}</b><span>چارک اول نرخ نمونه / متر</span></div><div class="stat"><b>${safe(toman(Math.round(median)))}</b><span>میانه نرخ نمونه / متر</span></div><div class="stat"><b>${safe(toman(Math.round(q3)))}</b><span>چارک سوم نرخ نمونه / متر</span></div></div><p><b>مجموع تعدیلات واردشده:</b> ${safe(fmtPct(sumPct))}</p><p><b>ضریب تعدیل:</b> ${safe(factor.toFixed(3))}</p><p><b>نرخ میانه تعدیل‌شده هر مترمربع:</b> ${safe(toman(Math.round(adjustedMid)))}</p><p><b>برآورد میانی ملک (${area} مترمربع):</b> ${safe(toman(Math.round(adjustedMid*area)))}</p><p>دامنه تعدیل‌شده بر مبنای چارک‌ها: ${safe(toman(Math.round(adjustedLow*area)))} تا ${safe(toman(Math.round(adjustedHigh*area)))}</p><p class="muted">این خروجی برآورد محاسباتی بر پایه قیمت‌های پیشنهادی آگهی‌هاست، نه قیمت معاملات قطعی و نه نظریه کارشناسی. قبل از اتکا، آگهی‌های پرت، تفاوت موقعیت دقیق، وضعیت سند، قدرالسهم، مشاعات، کیفیت ساخت و قابلیت مقایسه را بررسی کنید. اگر مجموع تعدیلات به ۱۰۰-٪ یا کمتر برسد، محاسبه معتبر نیست.</p>`;
+  if(factor<=0){$("valuation").innerHTML="<p>مجموع تعدیلات به ضریب صفر یا منفی رسیده است؛ درصدها را اصلاح کنید.</p>";}
+ }
+ lastText="جستجوی دیوار\n"+enriched.map(x=>`${x.title||""} | ${x._area??"متراژ نامشخص"} متر | ${x._total??"توافقی"} | ${x._sqm?Math.round(x._sqm):"قیمت هر متر نامشخص"} | ${x.time_ago||"زمان نامشخص"} | ${x.url||""}`).join("\n");
+}
+function recalculateValuation(){
+ if(!lastSearchData){showStatus("ابتدا جستجوی آگهی‌ها را انجام دهید.");return;}
+ renderAds(lastSearchData,lastDetailCards);
+ showStatus($("status").textContent+"\nبرآورد با مشخصات و تعدیلات فعلی به‌روزرسانی شد.");
+}
+$("recalcBtn").addEventListener("click",recalculateValuation);
+function renderMarket(d){
+ $("marketPanel").hidden=false;
+ const s=d.sample;
+ if(!s){$("market").innerHTML="<p>برای این جستجو قیمت قابل محاسبه‌ای پیدا نشد.</p>";return;}
+ $("market").innerHTML=`<div class="statgrid">
+ <div class="stat"><b>${safe(toman(s.min_toman))}</b><span>کمینه</span></div>
+ <div class="stat"><b>${safe(toman(s.p25_toman))}</b><span>چارک اول</span></div>
+ <div class="stat"><b>${safe(toman(s.median_toman))}</b><span>میانه</span></div>
+ <div class="stat"><b>${safe(toman(s.p75_toman))}</b><span>چارک سوم</span></div>
+ <div class="stat"><b>${safe(toman(s.max_toman))}</b><span>بیشینه</span></div>
+ <div class="stat"><b>${safe(s.priced_ads??0)}</b><span>تعداد قیمت‌دار</span></div></div>
+ <p class="muted">${safe(d.enough_comparables===false?"تعداد نمونه قیمت‌دار کمتر از حد توصیه‌شده سرور است.":"تعداد نمونه را قبل از نتیجه‌گیری بررسی کنید.")}</p>`;
+}
+
+// محله‌یابی: پیشنهادها از فهرست محله‌های خود دیوار (Divar MCP) گرفته می‌شوند.
+let districtSuggestTimer=null, districtMap=null, mapMarker=null;
+function chooseDistrict(d){
+ $("district").value=d.name||"";
+ $("selectedDistrictId").value=String(d.id||"");
+ $("districtSuggestions").hidden=true;
+ $("districtSuggestions").innerHTML="";
+ $("mapStatus").textContent="محله انتخاب شد: "+d.name+" (شناسه دیوار: "+d.id+")";
+}
+async function loadDistrictSuggestions(query,fromMap=false){
+ const q=String(query||"").trim();
+ if(q.length<2)return [];
+ try{
+  const data=await callTool("divar_suggest",{query:q,city:$("city").value.trim()||"تهران"},71);
+  const items=Array.isArray(data.neighbourhoods)?data.neighbourhoods:[];
+  const box=$("districtSuggestions");
+  box.innerHTML="";
+  if(items.length){
+   items.forEach(d=>{
+    const b=document.createElement("button");b.type="button";b.textContent=d.name;
+    b.addEventListener("click",()=>chooseDistrict(d));box.appendChild(b);
+   });
+   box.hidden=false;
+   if(fromMap)$("mapStatus").textContent="پیشنهادهای محله دیوار را بررسی و یکی را انتخاب کنید.";
+  }else{
+   box.hidden=true;
+   if(fromMap)$("mapStatus").textContent="برای نام به‌دست‌آمده از نقشه، محله منطبق در فهرست دیوار پیدا نشد. نام محله را دستی وارد و پیشنهادها را بررسی کنید.";
+  }
+  return items;
+ }catch(e){
+  if(fromMap)$("mapStatus").textContent="دریافت پیشنهاد محله از دیوار ناموفق بود: "+e.message;
+  return [];
+ }
+}
+$("district").addEventListener("input",()=>{
+ $("selectedDistrictId").value="";
+ clearTimeout(districtSuggestTimer);
+ const q=$("district").value;
+ if(q.trim().length<2){$("districtSuggestions").hidden=true;return;}
+ districtSuggestTimer=setTimeout(()=>loadDistrictSuggestions(q),450);
+});
+$("toggleMap").addEventListener("click",()=>{
+ const wrap=$("mapWrap");wrap.hidden=!wrap.hidden;
+ if(wrap.hidden)return;
+ if(typeof L==="undefined"){$("mapStatus").textContent="نقشه بارگذاری نشد؛ اتصال اینترنت یا دسترسی به نقشه را بررسی کنید.";return;}
+ if(!districtMap){
+  districtMap=L.map("districtMap").setView([35.7219,51.3347],12);
+  L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png",{maxZoom:19,attribution:"© OpenStreetMap"}).addTo(districtMap);
+  districtMap.on("click",async e=>{
+   if(mapMarker)mapMarker.setLatLng(e.latlng);else mapMarker=L.marker(e.latlng).addTo(districtMap);
+   $("mapStatus").textContent="در حال تشخیص نام محدوده از روی نقشه…";
+   try{
+    const url="https://nominatim.openstreetmap.org/reverse?format=jsonv2&lat="+encodeURIComponent(e.latlng.lat)+"&lon="+encodeURIComponent(e.latlng.lng)+"&zoom=16&addressdetails=1";
+    const response=await fetch(url,{headers:{Accept:"application/json"}});
+    if(!response.ok)throw new Error("پاسخ نقشه ناموفق بود ("+response.status+")");
+    const result=await response.json(), a=result.address||{};
+    const name=a.neighbourhood||a.suburb||a.quarter||a.city_district||a.residential||a.hamlet||a.town||"";
+    if(!name)throw new Error("نام محله برای این نقطه از نقشه تشخیص داده نشد.");
+    $("district").value=name;
+    $("selectedDistrictId").value="";
+    $("mapStatus").textContent="محدوده شناسایی‌شده: "+name+"؛ در حال تطبیق با فهرست محله‌های دیوار…";
+    await loadDistrictSuggestions(name,true);
+   }catch(err){$("mapStatus").textContent="تشخیص محله ممکن نشد: "+err.message+"؛ می‌توانید نام محله را دستی وارد کنید.";}
+  });
+ }else{setTimeout(()=>districtMap.invalidateSize(),150);}
+});
+
+$("searchBtn").addEventListener("click",async()=>{
+ const btn=$("searchBtn");
+ const chosenType=$("propertyType").value;
+ if(!chosenType){
+  showStatus("لطفاً ابتدا گروه ملک و سپس نوع دقیق ملک را انتخاب کنید.");
+  $("propertyGroup").focus();
+  return;
+ }
+ btn.disabled=true;$("status").textContent="";$("marketPanel").hidden=true;$("resultsPanel").hidden=true;$("valuationPanel").hidden=true;
+ showStatus("در حال برقراری ارتباط با سرور جستجوی دیوار…");
+ try{
+  const args=buildArgs();
+  showStatus("اتصال به سرور تأیید شد؛ در حال دریافت آگهی‌ها از دیوار…");
+  const rawData=await callTool("search_ads",args,903);
+  if(!rawData || !Array.isArray(rawData.items)){
+   throw new Error(rawData?.message || rawData?.error || rawData?.raw || "پاسخ جستجو ساختار آگهی ندارد.");
+  }
+  const dateResult=filterAdsByDate(rawData.items);
+  const data={...rawData,items:dateResult.items,returned:dateResult.items.length};
+  let detailCards=[];
+  const tokens=(data.items||[]).map(x=>x.token).filter(Boolean).slice(0,10);
+  if(tokens.length){
+   try{
+    const batch=await callTool("get_ads_batch",{tokens},904);
+    detailCards=collectBatchAds(batch);
+   }catch(e){showStatus("آگهی‌ها دریافت شدند؛ جزئیات تکمیلی بعضی آگهی‌ها دریافت نشد: "+e.message);}
+  }
+  lastSearchData=data;lastDetailCards=detailCards;
+  renderAds(data,detailCards);
+  let status=`جستجو انجام شد. ${rawData.items.length} آگهی از دیوار دریافت شد؛ ${dateResult.items.length} آگهی در بازه زمانی انتخابی باقی ماند.`;
+  if(dateResult.filteredOut)status+=`\n${dateResult.filteredOut} آگهی خارج از بازه زمانی بود.`;
+  if(dateResult.unknown)status+=`\nزمان انتشار ${dateResult.unknown} آگهی قابل تشخیص نبود و در فیلتر تاریخ منظور نشد.`;
+  if(rawData.filters_not_applied && Object.keys(rawData.filters_not_applied).length)status+=`\nفیلترهای اعمال‌نشده: ${Object.keys(rawData.filters_not_applied).join("، ")}`;
+  if(rawData.note)status+=`\n${rawData.note}`;
+  showStatus(status);
+  if(!$("adDateRange").value){
+   try{
+    showStatus($("status").textContent+"\nدر حال محاسبه خلاصه قیمت نمونه…");
+    const market=await callTool("market_price",{category:args.category,city:args.city,query:args.query,max_sample:48},905);
+    renderMarket(market);
+    const sm=market.sample;
+    if(sm)lastText+="\n\nخلاصه نمونه قیمت:\nکمینه: "+sm.min_toman+"\nچارک اول: "+sm.p25_toman+"\nمیانه: "+sm.median_toman+"\nچارک سوم: "+sm.p75_toman+"\nبیشینه: "+sm.max_toman+"\nتعداد قیمت‌دار: "+sm.priced_ads;
+   }catch(m){showStatus($("status").textContent+"\nخلاصه قیمت در دسترس نبود: "+m.message);}
+  }else{
+   $("marketPanel").hidden=true;
+   showStatus($("status").textContent+"\nتوجه: بازه تاریخ روی فهرست آگهی‌ها اعمال شده است؛ شاخص قیمت جداگانه محاسبه نشد تا با نمونه بدون فیلتر تاریخ مخلوط نشود.");
+  }
+ }catch(e){
+  initialized=false;
+  showStatus("اتصال یا جستجو ناموفق بود.\n"+e.message+"\n\nمرحله‌ای که خطا داده در پیام بالا مشخص شده است. اگر خطا از سرور باشد، تغییر فیلترهای ملک آن را برطرف نمی‌کند و باید اتصال MCP جداگانه بررسی شود.");
+ }finally{btn.disabled=false;}
+});
+$("copyBtn").addEventListener("click",async()=>{
+ try{await navigator.clipboard.writeText(lastText);showStatus($("status").textContent+"\nخلاصه نتایج کپی شد.");}
+ catch(e){showStatus($("status").textContent+"\nکپی خودکار ممکن نشد؛ از مرورگر اجازه کپی را فعال کنید.");}
+});
+</script>
+</body>
+</html>
