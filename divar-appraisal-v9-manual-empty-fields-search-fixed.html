@@ -1,0 +1,715 @@
+<!DOCTYPE html>
+
+<html dir="rtl" lang="fa"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1, viewport-fit=cover" name="viewport"/><meta content="#173b32" name="theme-color"/><title>دستیار یکپارچه کارشناسی املاک</title><style>
+*{box-sizing:border-box}body{margin:0;background:#eef2f1;color:#20312b;font-family:Tahoma,Arial,sans-serif}header{background:#173b32;color:#fff;padding:15px 12px;text-align:center}h1{font-size:19px;margin:0 0 5px}header p{font-size:12px;margin:0;color:#d9e8e0;line-height:1.8}.tabbar{padding:9px;background:#e7eeea;border-bottom:1px solid #cad8d0}.tabbar span{display:block;text-align:center;background:#176b4d;color:#fff;border-radius:10px;padding:12px;font-weight:bold;font-size:14px}.section{padding:0 0 18px}.frame{display:block;width:100%;border:0;background:#f4f6f4}.search-frame{height:1500px;min-height:1100px}.expert-frame{height:2700px;min-height:1800px}@media(max-width:480px){header{padding:12px 8px}h1{font-size:17px}.search-frame{height:1600px}.expert-frame{height:3000px}}
+</style></head><body><header><h1>دستیار یکپارچه کارشناسی املاک</h1><p>جستجوی دیوار و ارزیابی تخصصی آپارتمان در یک بخش یکپارچه</p></header><div class="tabbar"><span>جستجوی دیوار و ارزیابی تخصصی آپارتمان</span></div><main class="section"><iframe class="frame search-frame" srcdoc="&lt;!doctype html&gt;
+&lt;html lang=&quot;fa&quot; dir=&quot;rtl&quot;&gt;
+&lt;head&gt;
+&lt;meta charset=&quot;utf-8&quot;&gt;
+&lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1&quot;&gt;
+&lt;meta name=&quot;theme-color&quot; content=&quot;#173b32&quot;&gt;
+&lt;title&gt;دستیار جامع کارشناسی املاک | جستجوی دیوار&lt;/title&gt;
+&lt;style&gt;
+:root{font-family:Tahoma,Arial,sans-serif;color:#18231f;background:#f4f6f4}
+*{box-sizing:border-box}body{margin:0}header{background:#173b32;color:#fff;padding:22px 16px}
+h1{font-size:21px;margin:0 0 8px}header p{font-size:13px;line-height:1.9;margin:0;color:#dbe9e2}
+main{max-width:760px;margin:18px auto;padding:0 12px}.panel{background:#fff;border:1px solid #e0e7e2;border-radius:14px;padding:16px;margin-bottom:14px;box-shadow:0 2px 10px #14271a0a}
+h2{font-size:16px;margin:0 0 14px}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}
+label{display:block;font-size:12px;color:#42534a;margin-bottom:6px}input,select{width:100%;padding:12px;border:1px solid #cbd6cf;border-radius:9px;font:14px Tahoma;background:#fff;color:#18231f}
+.full{grid-column:1/-1}.checks{display:flex;gap:18px;flex-wrap:wrap;margin-top:8px}.checks label{display:flex;align-items:center;gap:7px;margin:0;font-size:13px}.checks input{width:auto}
+button{border:0;border-radius:10px;padding:13px 16px;font: bold 14px Tahoma;cursor:pointer}
+.primary{background:#176b4d;color:#fff;width:100%;margin-top:14px}.secondary{background:#e8f0eb;color:#174b36}
+button:disabled{opacity:.55;cursor:wait}.muted{color:#637168;font-size:12px;line-height:1.9}.status{white-space:pre-wrap;font-size:13px;line-height:1.9;margin-top:10px}
+.ad{border-top:1px solid #e8eee9;padding:13px 0}.ad:first-child{border-top:0}.ad h3{font-size:14px;line-height:1.8;margin:0 0 6px}.price{font-weight:bold;color:#176b4d;font-size:15px}.meta{font-size:12px;color:#53645a;line-height:2}.ad a{color:#176b4d;font-size:13px}.pill{display:inline-block;background:#fff2d8;color:#77520b;border-radius:20px;padding:3px 8px;font-size:11px;margin:3px 0}
+.statgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.stat{background:#f1f6f2;border-radius:9px;padding:10px;text-align:center}.stat b{display:block;font-size:15px;color:#174b36}.stat span{font-size:11px;color:#607067}
+@media(max-width:480px){.grid{grid-template-columns:1fr}.full{grid-column:auto}.statgrid{grid-template-columns:repeat(2,1fr)}}
+.suggestions{border:1px solid #d5dfd8;border-radius:9px;margin-top:5px;overflow:hidden;background:#fff;max-height:220px;overflow-y:auto}.suggestions button{display:block;width:100%;text-align:right;background:#fff;border-radius:0;padding:10px;border-bottom:1px solid #edf1ed;font-weight:normal}.suggestions button:active{background:#e8f0eb}
+#mapWrap{margin-top:10px}
+
+/* رنگ‌بندی ملایم و تفکیک بصری بخش‌ها؛ بدون تغییر در ساختار یا عملکرد */
+main&gt;.panel{border-top:4px solid var(--section-accent);background:var(--section-bg);border-color:var(--section-border);border-top-color:var(--section-accent)}
+main&gt;.panel h2{color:var(--section-title)}
+main&gt;.panel label{color:#394b50}
+input,select{background:#fff;color:#263238;border-color:#c5d0d5}
+input:focus,select:focus{outline:2px solid #7aa6bd;outline-offset:1px}
+main&gt;.panel:nth-of-type(1){--section-bg:#f0f6fa;--section-border:#d5e4ed;--section-accent:#4b83a6;--section-title:#285a78}
+main&gt;.panel:nth-of-type(2){--section-bg:#f5f1fa;--section-border:#e2d9ef;--section-accent:#8a70aa;--section-title:#60467f}
+main&gt;.panel:nth-of-type(3){--section-bg:#eef7f4;--section-border:#d1e8df;--section-accent:#4c927b;--section-title:#286b56}
+main&gt;.panel:nth-of-type(4){--section-bg:#f1f7ed;--section-border:#dce9d2;--section-accent:#7c9b57;--section-title:#526f35}
+main&gt;.panel:nth-of-type(5){--section-bg:#fbf4e9;--section-border:#eedfc6;--section-accent:#c18a42;--section-title:#8a5c20}
+main&gt;.panel:nth-of-type(6){--section-bg:#edf4f8;--section-border:#d4e3ec;--section-accent:#5689a8;--section-title:#315f7b}
+main&gt;.panel:nth-of-type(7){--section-bg:#f2f3f5;--section-border:#dfe2e7;--section-accent:#7b8795;--section-title:#4e5967}
+.stat{background:#fff;border:1px solid #e1e8e8}
+.suggestions{background:#fff;border-color:#cbd9df}
+
+
+/* تفکیک رنگی ملایم بخش‌های نسخه ۹ */
+main&gt;.panel:nth-of-type(1){background:#f0f6fa;border-color:#d5e4ed;border-top:4px solid #4b83a6}
+main&gt;.panel:nth-of-type(2){background:#f5f1fa;border-color:#e2d9ef;border-top:4px solid #8a70aa}
+main&gt;.panel:nth-of-type(3){background:#eef7f4;border-color:#d1e8df;border-top:4px solid #4c927b}
+main&gt;.panel:nth-of-type(4){background:#f1f7ed;border-color:#dce9d2;border-top:4px solid #7c9b57}
+main&gt;.panel:nth-of-type(5){background:#fbf4e9;border-color:#eedfc6;border-top:4px solid #c18a42}
+main&gt;.panel:nth-of-type(6){background:#edf4f8;border-color:#d4e3ec;border-top:4px solid #5689a8}
+main&gt;.panel:nth-of-type(7){background:#f2f3f5;border-color:#dfe2e7;border-top:4px solid #7b8795}
+
+/* فقط فرم جستجو نمایش داده شود؛ بخش‌های قدیمی مشخصات و تعدیلات در این تب حذف بصری شده‌اند. */
+main &gt; section.panel:nth-of-type(2), main &gt; section.panel:nth-of-type(3), main &gt; section.panel:last-of-type {display:none!important}
+&lt;/style&gt;
+&lt;link rel=&quot;stylesheet&quot; href=&quot;https://unpkg.com/leaflet@1.9.4/dist/leaflet.css&quot;&gt;
+&lt;/head&gt;
+&lt;body&gt;
+&lt;header&gt;&lt;h1&gt;دستیار جامع کارشناسی املاک&lt;/h1&gt;&lt;p&gt;جستجوی انواع املاک از دیوار و مشاهده شاخص‌های قیمتی نمونه آگهی‌ها&lt;/p&gt;&lt;/header&gt;
+&lt;main&gt;
+&lt;section class=&quot;panel&quot;&gt;
+&lt;h2&gt;مشخصات جستجو&lt;/h2&gt;&lt;p class=&quot;muted&quot;&gt;مشخصات ملک هدف از فرم ارزیابی تخصصی دریافت می‌شود. شهر و محله را در همین بخش تعیین کنید.&lt;/p&gt;
+&lt;div class=&quot;grid&quot;&gt;
+&lt;div&gt;&lt;label for=&quot;propertyGroup&quot;&gt;گروه اصلی ملک&lt;/label&gt;
+&lt;select id=&quot;propertyGroup&quot;&gt;
+&lt;option&gt;فروش مسکونی&lt;/option&gt;
+&lt;option&gt;فروش اداری و تجاری&lt;/option&gt;
+&lt;/select&gt;&lt;/div&gt;
+&lt;div&gt;&lt;label for=&quot;propertyType&quot;&gt;نوع دقیق ملک&lt;/label&gt;
+&lt;select id=&quot;propertyType&quot;&gt;&lt;option value=&quot;&quot;&gt;ابتدا گروه ملک را انتخاب کنید&lt;/option&gt;&lt;/select&gt;&lt;/div&gt;
+&lt;div&gt;&lt;label for=&quot;city&quot;&gt;شهر&lt;/label&gt;&lt;input id=&quot;city&quot;&gt;&lt;/div&gt;
+&lt;div class=&quot;full&quot;&gt;&lt;label for=&quot;district&quot;&gt;محله&lt;/label&gt;&lt;input id=&quot;district&quot; autocomplete=&quot;off&quot;&gt;&lt;div id=&quot;districtSuggestions&quot; class=&quot;suggestions&quot; hidden&gt;&lt;/div&gt;&lt;p class=&quot;muted&quot;&gt;نام محله را وارد کنید و یکی از پیشنهادهای دیوار را انتخاب کنید؛ یا روی نقشه نقطه‌ای از محله را لمس کنید.&lt;/p&gt;&lt;input id=&quot;selectedDistrictId&quot; type=&quot;hidden&quot;&gt;&lt;/div&gt;
+&lt;div class=&quot;full&quot;&gt;&lt;button type=&quot;button&quot; class=&quot;secondary&quot; id=&quot;toggleMap&quot;&gt;انتخاب محله روی نقشه&lt;/button&gt;&lt;div id=&quot;mapWrap&quot; hidden&gt;&lt;p class=&quot;muted&quot;&gt;روی نقشه تهران نقطه‌ای داخل محله موردنظر را لمس کنید. سپس پیشنهادهای منطبق با محدوده دیوار نمایش داده می‌شوند؛ برای اعمال فیلتر، یک پیشنهاد را انتخاب کنید.&lt;/p&gt;&lt;div id=&quot;districtMap&quot; style=&quot;height:300px;border-radius:12px;overflow:hidden;border:1px solid #cbd6cf&quot;&gt;&lt;/div&gt;&lt;div id=&quot;mapStatus&quot; class=&quot;status&quot; aria-live=&quot;polite&quot;&gt;&lt;/div&gt;&lt;/div&gt;&lt;/div&gt;
+&lt;div&gt;&lt;label for=&quot;minArea&quot;&gt;حداقل متراژ (متر)&lt;/label&gt;&lt;input id=&quot;minArea&quot; type=&quot;number&quot;&gt;&lt;/div&gt;
+&lt;div&gt;&lt;label for=&quot;maxArea&quot;&gt;حداکثر متراژ (متر)&lt;/label&gt;&lt;input id=&quot;maxArea&quot; type=&quot;number&quot;&gt;&lt;/div&gt;
+&lt;div&gt;&lt;label for=&quot;minAge&quot;&gt;حداقل سن بنا (سال)&lt;/label&gt;&lt;input id=&quot;minAge&quot; type=&quot;number&quot;&gt;&lt;/div&gt;
+&lt;div&gt;&lt;label for=&quot;maxAge&quot;&gt;حداکثر سن بنا (سال)&lt;/label&gt;&lt;input id=&quot;maxAge&quot; type=&quot;number&quot;&gt;&lt;/div&gt;
+&lt;div class=&quot;full&quot;&gt;&lt;label for=&quot;publicationAge&quot;&gt;زمان انتشار آگهی&lt;/label&gt;&lt;select id=&quot;publicationAge&quot;&gt;&lt;option&gt;بدون محدودیت زمانی&lt;/option&gt;&lt;option&gt;۳ ساعت پیش&lt;/option&gt;&lt;option&gt;۱۲ ساعت پیش&lt;/option&gt;&lt;option&gt;۱ روز پیش&lt;/option&gt;&lt;option&gt;۳ روز پیش&lt;/option&gt;&lt;option&gt;۷ روز پیش&lt;/option&gt;&lt;/select&gt;&lt;/div&gt;
+&lt;div&gt;&lt;label for=&quot;minP&quot;&gt;حداقل قیمت هر متر (تومان)&lt;/label&gt;&lt;input id=&quot;minP&quot; type=&quot;number&quot;&gt;&lt;/div&gt;
+&lt;div&gt;&lt;label for=&quot;maxP&quot;&gt;حداکثر قیمت هر متر (تومان)&lt;/label&gt;&lt;input id=&quot;maxP&quot; type=&quot;number&quot;&gt;&lt;/div&gt;
+&lt;div id=&quot;roomsWrap&quot;&gt;&lt;label for=&quot;rooms&quot;&gt;تعداد اتاق&lt;/label&gt;&lt;select id=&quot;rooms&quot;&gt;&lt;option&gt;مهم نیست&lt;/option&gt;&lt;option&gt;یک&lt;/option&gt;&lt;option&gt;دو&lt;/option&gt;&lt;option&gt;سه&lt;/option&gt;&lt;option&gt;چهار&lt;/option&gt;&lt;option&gt;بیشتر&lt;/option&gt;&lt;/select&gt;&lt;/div&gt;
+&lt;div&gt;&lt;label for=&quot;limit&quot;&gt;تعداد آگهی&lt;/label&gt;&lt;select id=&quot;limit&quot;&gt;&lt;option value=&quot;&quot;&gt;انتخاب نشده&lt;/option&gt;&lt;option&gt;10&lt;/option&gt;&lt;option&gt;20&lt;/option&gt;&lt;option&gt;30&lt;/option&gt;&lt;/select&gt;&lt;/div&gt;
+&lt;/div&gt;
+&lt;div class=&quot;checks&quot;&gt;
+&lt;label&gt;&lt;input id=&quot;parking&quot; type=&quot;checkbox&quot;&gt; پارکینگ&lt;/label&gt;
+&lt;label&gt;&lt;input id=&quot;elevator&quot; type=&quot;checkbox&quot;&gt; آسانسور&lt;/label&gt;
+&lt;label&gt;&lt;input id=&quot;warehouse&quot; type=&quot;checkbox&quot;&gt; انباری&lt;/label&gt;
+&lt;/div&gt;
+&lt;button class=&quot;primary&quot; id=&quot;searchBtn&quot;&gt;جستجوی آگهی‌ها در دیوار&lt;/button&gt;
+&lt;div class=&quot;status&quot; id=&quot;status&quot; aria-live=&quot;polite&quot;&gt;برای شروع، جستجو را بزنید. اتصال از طریق سرور عمومی پروژه Divar MCP انجام می‌شود.&lt;/div&gt;
+&lt;/section&gt;
+&lt;section class=&quot;panel&quot;&gt;
+&lt;h2&gt;مشخصات ملک مورد ارزیابی&lt;/h2&gt;
+&lt;p class=&quot;muted&quot;&gt;مشخصات ملک موضوع کارشناسی را وارد کنید تا با آگهی‌های مشابه مقایسه شود.&lt;/p&gt;
+&lt;div class=&quot;grid&quot;&gt;
+&lt;div&gt;&lt;label for=&quot;subjectArea&quot;&gt;متراژ ملک (مترمربع)&lt;/label&gt;&lt;input id=&quot;subjectArea&quot; type=&quot;number&quot;&gt;&lt;/div&gt;
+&lt;div id=&quot;subjectAgeWrap&quot;&gt;&lt;label for=&quot;subjectAge&quot;&gt;سن بنا (سال)&lt;/label&gt;&lt;input id=&quot;subjectAge&quot; type=&quot;number&quot;&gt;&lt;/div&gt;
+&lt;div id=&quot;subjectFloorWrap&quot;&gt;&lt;label for=&quot;subjectFloor&quot;&gt;طبقه واحد&lt;/label&gt;&lt;input id=&quot;subjectFloor&quot; type=&quot;number&quot;&gt;&lt;/div&gt;
+&lt;div id=&quot;subjectFloorsWrap&quot;&gt;&lt;label for=&quot;subjectFloors&quot;&gt;تعداد طبقات ساختمان&lt;/label&gt;&lt;input id=&quot;subjectFloors&quot; type=&quot;number&quot;&gt;&lt;/div&gt;
+&lt;div id=&quot;subjectDirectionWrap&quot;&gt;&lt;label for=&quot;subjectDirection&quot;&gt;جهت ملک&lt;/label&gt;&lt;select id=&quot;subjectDirection&quot;&gt;&lt;option&gt;نامشخص&lt;/option&gt;&lt;option&gt;شمالی&lt;/option&gt;&lt;option&gt;جنوبی&lt;/option&gt;&lt;option&gt;شرقی&lt;/option&gt;&lt;option&gt;غربی&lt;/option&gt;&lt;/select&gt;&lt;/div&gt;
+&lt;div id=&quot;subjectConditionWrap&quot;&gt;&lt;label for=&quot;subjectCondition&quot;&gt;وضعیت کلی&lt;/label&gt;&lt;select id=&quot;subjectCondition&quot;&gt;&lt;option&gt;معمولی&lt;/option&gt;&lt;option&gt;بازسازی‌شده&lt;/option&gt;&lt;option&gt;نیازمند بازسازی&lt;/option&gt;&lt;option&gt;لوکس&lt;/option&gt;&lt;/select&gt;&lt;/div&gt;
+&lt;div id=&quot;landSubjectFields&quot; class=&quot;full&quot; hidden&gt;&lt;div class=&quot;grid&quot;&gt;
+&lt;div&gt;&lt;label for=&quot;subjectFrontage&quot;&gt;عرض بر (متر)&lt;/label&gt;&lt;input id=&quot;subjectFrontage&quot; type=&quot;number&quot; step=&quot;0.1&quot;&gt;&lt;/div&gt;
+&lt;div&gt;&lt;label for=&quot;subjectAccess&quot;&gt;وضعیت دسترسی&lt;/label&gt;&lt;select id=&quot;subjectAccess&quot;&gt;&lt;option&gt;گذر معمولی&lt;/option&gt;&lt;option&gt;گذر عریض&lt;/option&gt;&lt;option&gt;برِ خیابان اصلی&lt;/option&gt;&lt;option&gt;کوچه باریک&lt;/option&gt;&lt;/select&gt;&lt;/div&gt;
+&lt;div&gt;&lt;label for=&quot;subjectZoning&quot;&gt;وضعیت کاربری / تراکم&lt;/label&gt;&lt;input id=&quot;subjectZoning&quot;&gt;&lt;/div&gt;
+&lt;div&gt;&lt;label for=&quot;subjectDeed&quot;&gt;وضعیت سند&lt;/label&gt;&lt;select id=&quot;subjectDeed&quot;&gt;&lt;option&gt;شش‌دانگ&lt;/option&gt;&lt;option&gt;مشاعی&lt;/option&gt;&lt;option&gt;قولنامه‌ای&lt;/option&gt;&lt;option&gt;نامشخص&lt;/option&gt;&lt;/select&gt;&lt;/div&gt;
+&lt;/div&gt;&lt;/div&gt;
+&lt;/div&gt;
+&lt;div class=&quot;checks&quot;&gt;
+&lt;label id=&quot;subjectParkingWrap&quot;&gt;&lt;input id=&quot;subjectParking&quot; type=&quot;checkbox&quot;&gt; پارکینگ&lt;/label&gt;
+&lt;label id=&quot;subjectElevatorWrap&quot;&gt;&lt;input id=&quot;subjectElevator&quot; type=&quot;checkbox&quot;&gt; آسانسور&lt;/label&gt;
+&lt;label id=&quot;subjectWarehouseWrap&quot;&gt;&lt;input id=&quot;subjectWarehouse&quot; type=&quot;checkbox&quot;&gt; انباری&lt;/label&gt;
+&lt;/div&gt;
+&lt;/section&gt;
+&lt;section class=&quot;panel&quot;&gt;
+&lt;h2&gt;تعدیلات کارشناسی ملک&lt;/h2&gt;
+&lt;p class=&quot;muted&quot;&gt;درصد هر عامل را با توجه به تفاوت ملک موضوع ارزیابی با مجموعه املاک مقایسه‌ای وارد کنید. عدد مثبت یعنی افزایش ارزش ملک موضوع ارزیابی نسبت به نمونه‌ها؛ عدد منفی یعنی کاهش ارزش. اگر تفاوتی وجود ندارد، صفر بگذارید. این درصدها باید مستند به بررسی کارشناس باشند.&lt;/p&gt;
+&lt;div class=&quot;grid&quot;&gt;
+&lt;div id=&quot;adjAgeWrap&quot;&gt;&lt;label for=&quot;adjAge&quot;&gt;تعدیل سن بنا (%)&lt;/label&gt;&lt;input id=&quot;adjAge&quot; type=&quot;number&quot; step=&quot;0.5&quot;&gt;&lt;/div&gt;
+&lt;div id=&quot;adjFloorWrap&quot;&gt;&lt;label for=&quot;adjFloor&quot;&gt;تعدیل طبقه و موقعیت طبقه (%)&lt;/label&gt;&lt;input id=&quot;adjFloor&quot; type=&quot;number&quot; step=&quot;0.5&quot;&gt;&lt;/div&gt;
+&lt;div id=&quot;adjDirectionWrap&quot;&gt;&lt;label for=&quot;adjDirection&quot;&gt;تعدیل جهت و نورگیری (%)&lt;/label&gt;&lt;input id=&quot;adjDirection&quot; type=&quot;number&quot; step=&quot;0.5&quot;&gt;&lt;/div&gt;
+&lt;div id=&quot;adjConditionWrap&quot;&gt;&lt;label for=&quot;adjCondition&quot;&gt;تعدیل کیفیت و وضعیت داخلی (%)&lt;/label&gt;&lt;input id=&quot;adjCondition&quot; type=&quot;number&quot; step=&quot;0.5&quot;&gt;&lt;/div&gt;
+&lt;div id=&quot;adjParkingWrap&quot;&gt;&lt;label for=&quot;adjParking&quot;&gt;تعدیل پارکینگ (%)&lt;/label&gt;&lt;input id=&quot;adjParking&quot; type=&quot;number&quot; step=&quot;0.5&quot;&gt;&lt;/div&gt;
+&lt;div id=&quot;adjElevatorWrap&quot;&gt;&lt;label for=&quot;adjElevator&quot;&gt;تعدیل آسانسور (%)&lt;/label&gt;&lt;input id=&quot;adjElevator&quot; type=&quot;number&quot; step=&quot;0.5&quot;&gt;&lt;/div&gt;
+&lt;div id=&quot;adjWarehouseWrap&quot;&gt;&lt;label for=&quot;adjWarehouse&quot;&gt;تعدیل انباری (%)&lt;/label&gt;&lt;input id=&quot;adjWarehouse&quot; type=&quot;number&quot; step=&quot;0.5&quot;&gt;&lt;/div&gt;
+&lt;div&gt;&lt;label for=&quot;adjLocation&quot;&gt;تعدیل موقعیت دقیق و دسترسی (%)&lt;/label&gt;&lt;input id=&quot;adjLocation&quot; type=&quot;number&quot; step=&quot;0.5&quot;&gt;&lt;/div&gt;
+&lt;div id=&quot;landAdjustmentFields&quot; class=&quot;full&quot; hidden&gt;&lt;div class=&quot;grid&quot;&gt;
+&lt;div&gt;&lt;label for=&quot;adjFrontage&quot;&gt;تعدیل عرض بر (%)&lt;/label&gt;&lt;input id=&quot;adjFrontage&quot; type=&quot;number&quot; step=&quot;0.5&quot;&gt;&lt;/div&gt;
+&lt;div&gt;&lt;label for=&quot;adjAccess&quot;&gt;تعدیل دسترسی و عرض گذر (%)&lt;/label&gt;&lt;input id=&quot;adjAccess&quot; type=&quot;number&quot; step=&quot;0.5&quot;&gt;&lt;/div&gt;
+&lt;div&gt;&lt;label for=&quot;adjZoning&quot;&gt;تعدیل کاربری و تراکم (%)&lt;/label&gt;&lt;input id=&quot;adjZoning&quot; type=&quot;number&quot; step=&quot;0.5&quot;&gt;&lt;/div&gt;
+&lt;div&gt;&lt;label for=&quot;adjDeed&quot;&gt;تعدیل وضعیت سند (%)&lt;/label&gt;&lt;input id=&quot;adjDeed&quot; type=&quot;number&quot; step=&quot;0.5&quot;&gt;&lt;/div&gt;
+&lt;/div&gt;&lt;/div&gt;
+&lt;div class=&quot;full&quot;&gt;&lt;label for=&quot;adjOther&quot;&gt;تعدیل سایر عوامل موجه و مستند (%)&lt;/label&gt;&lt;input id=&quot;adjOther&quot; type=&quot;number&quot; step=&quot;0.5&quot;&gt;&lt;/div&gt;
+&lt;/div&gt;
+&lt;p class=&quot;muted&quot;&gt;روش محاسبه در این نسخه: جمع جبری درصدهای واردشده و اعمال آن بر نرخ میانه و چارک‌های اول و سوم قیمت هر مترمربع نمونه‌ها. این روش ابزار محاسباتی است؛ انتخاب درصدها و احراز قابلیت مقایسه بر عهده کارشناس است. از دوباره‌شماری یک عامل در چند ردیف خودداری کنید.&lt;/p&gt;
+&lt;button class=&quot;secondary&quot; id=&quot;recalcBtn&quot; type=&quot;button&quot;&gt;محاسبه مجدد قیمت ملک&lt;/button&gt;
+&lt;/section&gt;
+&lt;section class=&quot;panel&quot; id=&quot;marketPanel&quot; hidden&gt;&lt;h2&gt;خلاصه قیمت نمونه آگهی‌ها&lt;/h2&gt;&lt;div id=&quot;market&quot;&gt;&lt;/div&gt;&lt;/section&gt;
+&lt;section class=&quot;panel&quot; id=&quot;valuationPanel&quot; hidden&gt;&lt;h2&gt;برآورد اولیه ملک مورد ارزیابی&lt;/h2&gt;&lt;p class=&quot;muted&quot;&gt;پس از جستجوی آگهی‌ها و ثبت تعدیلات، دکمه «محاسبه مجدد قیمت ملک» را در بخش تعدیلات بزنید.&lt;/p&gt;&lt;div id=&quot;valuation&quot;&gt;&lt;/div&gt;&lt;/section&gt;
+&lt;section class=&quot;panel&quot; id=&quot;resultsPanel&quot; hidden&gt;&lt;h2&gt;آگهی‌های پیدا شده&lt;/h2&gt;&lt;div id=&quot;results&quot;&gt;&lt;/div&gt;&lt;button class=&quot;secondary&quot; id=&quot;copyBtn&quot;&gt;کپی خلاصه نتایج&lt;/button&gt;&lt;/section&gt;
+&lt;section class=&quot;panel&quot;&gt;
+&lt;h2&gt;نکات مهم کارشناسی&lt;/h2&gt;
+&lt;p class=&quot;muted&quot;&gt;فیلترهای قابل اعمال با توجه به دسته انتخابی ملک متفاوت‌اند؛ اگر سرور دیوار فیلتری را برای یک دسته پشتیبانی نکند، آن را در پیام نتیجه اعلام می‌کند. قیمت‌های نمایش‌داده‌شده، قیمت پیشنهادی فروشنده در آگهی هستند و لزوماً قیمت معامله قطعی نیستند. میانه و چارک‌ها فقط خلاصه نمونه آگهی‌های بازیابی‌شده‌اند، نه نظریه کارشناسی. قبل از استفاده در گزارش، مشخصات هر ملک، تاریخ آگهی، موقعیت دقیق، وضعیت سند و قابلیت مقایسه را جداگانه بررسی کنید.&lt;/p&gt;
+&lt;/section&gt;
+&lt;/main&gt;
+&lt;script src=&quot;https://unpkg.com/leaflet@1.9.4/dist/leaflet.js&quot;&gt;&lt;/script&gt;
+&lt;script&gt;
+const ENDPOINT=&quot;https://divar-mcp.mmdju2.workers.dev/mcp&quot;;
+let lastText=&quot;&quot;;
+let lastSearchData=null;
+let lastDetailCards=[];
+const $=id=&gt;document.getElementById(id);
+function showStatus(s){$(&quot;status&quot;).textContent=s}
+function parseRpcResponse(text){
+  const trimmed=text.trim();
+  if(!trimmed) throw new Error(&quot;پاسخ خالی از سرور دریافت شد.&quot;);
+  if(trimmed.startsWith(&quot;data:&quot;) || trimmed.includes(&quot;\ndata:&quot;)){
+    const data=trimmed.split(/\r?\n/).filter(x=&gt;x.startsWith(&quot;data:&quot;)).map(x=&gt;x.slice(5).trim()).filter(Boolean);
+    for(const d of data.reverse()){try{return JSON.parse(d)}catch(e){}}
+    throw new Error(&quot;قالب پاسخ سرور قابل خواندن نبود.&quot;);
+  }
+  return JSON.parse(trimmed);
+}
+async function rpc(method,params,id){
+  const controller=new AbortController(); const timer=setTimeout(()=&gt;controller.abort(),30000);
+  try{
+    const res=await fetch(ENDPOINT,{method:&quot;POST&quot;,headers:{&quot;Content-Type&quot;:&quot;application/json&quot;,&quot;Accept&quot;:&quot;application/json, text/event-stream&quot;},body:JSON.stringify({jsonrpc:&quot;2.0&quot;,id,method,params}),signal:controller.signal});
+    const body=await res.text();
+    if(!res.ok) throw new Error(&quot;خطای ارتباط با سرور (&quot;+res.status+&quot;): &quot;+body.slice(0,350));
+    const data=parseRpcResponse(body); if(data.error) throw new Error(data.error.message||&quot;خطای MCP&quot;); return data.result;
+  }catch(e){if(e.name===&quot;AbortError&quot;)throw new Error(&quot;مهلت پاسخ‌گویی سرور پس از ۳۰ ثانیه تمام شد. لطفاً دوباره تلاش کنید یا اینترنت دیگری را امتحان کنید.&quot;);throw e;}
+  finally{clearTimeout(timer);}
+}
+let initialized=false;
+async function ensureInitialized(){
+ if(initialized)return;
+ await rpc(&quot;initialize&quot;,{protocolVersion:&quot;2025-03-26&quot;,capabilities:{},clientInfo:{name:&quot;divar-appraisal-assistant&quot;,version:&quot;1.0.0&quot;}},900);
+ await fetch(ENDPOINT,{method:&quot;POST&quot;,headers:{&quot;Content-Type&quot;:&quot;application/json&quot;,&quot;Accept&quot;:&quot;application/json, text/event-stream&quot;},body:JSON.stringify({jsonrpc:&quot;2.0&quot;,method:&quot;notifications/initialized&quot;})});
+ initialized=true;
+}
+async function callTool(name,args,id){
+  await ensureInitialized();
+  const r=await rpc(&quot;tools/call&quot;,{name,arguments:args},id);
+  if(r.isError) throw new Error((r.content||[]).map(x=&gt;x.text||&quot;&quot;).join(&quot;\n&quot;)||&quot;اجرای ابزار ناموفق بود.&quot;);
+  const text=(r.content||[]).filter(x=&gt;x.type===&quot;text&quot;).map(x=&gt;x.text).join(&quot;\n&quot;);
+  if(!text) return r.structuredContent||r;
+  try{return JSON.parse(text)}catch(e){return {raw:text}}
+}
+function toman(n){if(n===null||n===undefined||n===&quot;&quot;)return &quot;اعلام نشده&quot;;return Number(n).toLocaleString(&quot;fa-IR&quot;)+&quot; تومان&quot;}
+function safe(v){return String(v??&quot;&quot;).replace(/[&amp;&lt;&gt;&quot;&#x27;]/g,c=&gt;({&quot;&amp;&quot;:&quot;&amp;amp;&quot;,&quot;&lt;&quot;:&quot;&amp;lt;&quot;,&quot;&gt;&quot;:&quot;&amp;gt;&quot;,&#x27;&quot;&#x27;:&quot;&amp;quot;&quot;,&quot;&#x27;&quot;:&quot;&amp;#39;&quot;}[c]))}
+function addIf(obj,key,val){if(val!==&quot;&quot;&amp;&amp;val!==null&amp;&amp;val!==undefined)obj[key]=val}
+const categoryOptions={
+ residential:[
+  [&quot;apartment-sell&quot;,&quot;آپارتمان&quot;],
+  [&quot;house-villa-sell&quot;,&quot;خانه و ویلا&quot;],
+  [&quot;plot-old&quot;,&quot;زمین و ملک کلنگی&quot;]
+ ],
+ commercial:[
+  [&quot;office-sell&quot;,&quot;دفتر کار، اتاق اداری و مطب&quot;],
+  [&quot;shop-sell&quot;,&quot;مغازه و غرفه&quot;],
+  [&quot;commercial-sell&quot;,&quot;واحد تجاری&quot;],
+  [&quot;industry-agriculture-business-sell&quot;,&quot;صنعتی، کشاورزی و تجاری&quot;]
+ ]
+};
+function updateSubtypes(){
+ const group=$(&quot;propertyGroup&quot;).value;
+ const select=$(&quot;propertyType&quot;);
+ const previous=select.value;
+ select.innerHTML=categoryOptions[group].map(([value,label])=&gt;`&lt;option&gt;${label}&lt;/option&gt;`).join(&quot;&quot;);
+ if(categoryOptions[group].some(x=&gt;x[0]===previous))select.value=previous;
+ syncTypeFields();
+}
+function syncTypeFields(){
+ const type=$(&quot;propertyType&quot;).value;
+ const residentialApartment=type===&quot;apartment-sell&quot;;
+ const buildingTypes=[&quot;apartment-sell&quot;,&quot;house-villa-sell&quot;,&quot;office-sell&quot;,&quot;shop-sell&quot;];
+ const buildingAmenities=[&quot;apartment-sell&quot;,&quot;house-villa-sell&quot;,&quot;office-sell&quot;];
+ $(&quot;roomsWrap&quot;).hidden = !residentialApartment;
+ $(&quot;minAge&quot;).parentElement.hidden = !buildingTypes.includes(type);
+ $(&quot;maxAge&quot;).parentElement.hidden = !buildingTypes.includes(type);
+ $(&quot;parking&quot;).parentElement.hidden = !buildingAmenities.includes(type);
+ $(&quot;elevator&quot;).parentElement.hidden = !buildingAmenities.includes(type);
+ $(&quot;warehouse&quot;).parentElement.hidden = !buildingAmenities.includes(type);
+}
+
+function syncSubjectFields(){
+ const type=$(&quot;propertyType&quot;).value;
+ const isLand=type===&quot;plot-old&quot;;
+ const isBuilding=[&quot;apartment-sell&quot;,&quot;house-villa-sell&quot;,&quot;office-sell&quot;,&quot;shop-sell&quot;,&quot;commercial-sell&quot;,&quot;industry-agriculture-business-sell&quot;].includes(type);
+ [&quot;subjectAgeWrap&quot;,&quot;subjectFloorWrap&quot;,&quot;subjectFloorsWrap&quot;,&quot;subjectDirectionWrap&quot;,&quot;subjectConditionWrap&quot;,&quot;subjectParkingWrap&quot;,&quot;subjectElevatorWrap&quot;,&quot;subjectWarehouseWrap&quot;].forEach(id=&gt;$(id).hidden=isLand);
+ $(&quot;landSubjectFields&quot;).hidden=!isLand;
+ $(&quot;landAdjustmentFields&quot;).hidden=!isLand;
+ [&quot;adjAgeWrap&quot;,&quot;adjFloorWrap&quot;,&quot;adjDirectionWrap&quot;,&quot;adjConditionWrap&quot;,&quot;adjParkingWrap&quot;,&quot;adjElevatorWrap&quot;,&quot;adjWarehouseWrap&quot;].forEach(id=&gt;$(id).hidden=isLand);
+ const title=$(&quot;subjectArea&quot;).closest(&quot;.panel&quot;).querySelector(&quot;h2&quot;);
+ const intro=$(&quot;subjectArea&quot;).closest(&quot;.panel&quot;).querySelector(&quot;p&quot;);
+ if(isLand){title.textContent=&quot;مشخصات زمین / ملک کلنگی مورد ارزیابی&quot;;intro.textContent=&quot;برای زمین و ملک کلنگی، مساحت، عرض بر، دسترسی، کاربری و وضعیت سند را وارد کنید.&quot;;}
+ else if(type===&quot;office-sell&quot;||type===&quot;shop-sell&quot;||type===&quot;commercial-sell&quot;||type===&quot;industry-agriculture-business-sell&quot;){title.textContent=&quot;مشخصات ملک اداری / تجاری مورد ارزیابی&quot;;intro.textContent=&quot;مشخصات متناسب با نوع ملک را وارد کنید؛ فیلدهای ساختمانی برای املاک ساختمانی نمایش داده می‌شوند.&quot;;}
+ else {title.textContent=&quot;مشخصات ملک مسکونی مورد ارزیابی&quot;;intro.textContent=&quot;مشخصات ملک موضوع کارشناسی را وارد کنید تا با آگهی‌های مشابه مقایسه شود.&quot;;}
+}
+
+$(&quot;city&quot;).addEventListener(&quot;input&quot;,()=&gt;{$(&quot;selectedDistrictId&quot;).value=&quot;&quot;;});
+[&#x27;minArea&#x27;,&#x27;maxArea&#x27;,&#x27;minAge&#x27;,&#x27;maxAge&#x27;].forEach(id=&gt;$(id).addEventListener(&#x27;input&#x27;,()=&gt;{$(id).dataset.targetAuto=&#x27;0&#x27;;}));
+$(&quot;propertyGroup&quot;).addEventListener(&quot;change&quot;,updateSubtypes);
+$(&quot;propertyType&quot;).addEventListener(&quot;change&quot;,syncTypeFields);
+updateSubtypes();
+// فیلتر زمان انتشار مطابق گزینه‌های رابط دیوار؛ پیش‌فرض ۷ روز اخیر.
+syncSubjectFields();
+$(&quot;propertyType&quot;).addEventListener(&quot;change&quot;,syncSubjectFields);
+$(&quot;propertyGroup&quot;).addEventListener(&quot;change&quot;,syncSubjectFields);
+// دریافت مشخصات ملک هدف از فرم ارزیابی تخصصی در قاب همسایه
+let expertTarget=null;
+// اطلاعات این فرم‌ها مستقل هستند؛ هیچ فیلدی به‌صورت خودکار پر نمی‌شود.
+function buildArgs(){
+ const type=$(&quot;propertyType&quot;).value;
+ if(!type)throw new Error(&quot;لطفاً گروه و نوع ملک را انتخاب کنید.&quot;);
+ const a={category:type,city:$(&quot;city&quot;).value.trim()||&quot;تهران&quot;,query:$(&quot;selectedDistrictId&quot;).value?&quot;&quot;:$(&quot;district&quot;).value.trim(),limit:(Number($(&quot;limit&quot;).value)||20),sort:&quot;newest&quot;};
+ const districtId=$(&quot;selectedDistrictId&quot;).value;
+ if(districtId)a.districts=[districtId];
+ addIf(a,&quot;min_size_sqm&quot;,$(&quot;minArea&quot;).value?Number($(&quot;minArea&quot;).value):&quot;&quot;);addIf(a,&quot;max_size_sqm&quot;,$(&quot;maxArea&quot;).value?Number($(&quot;maxArea&quot;).value):&quot;&quot;);
+ if([&quot;apartment-sell&quot;,&quot;house-villa-sell&quot;,&quot;office-sell&quot;,&quot;shop-sell&quot;].includes(type)){
+  addIf(a,&quot;min_building_age_years&quot;,$(&quot;minAge&quot;).value?Number($(&quot;minAge&quot;).value):&quot;&quot;);
+  addIf(a,&quot;max_building_age_years&quot;,$(&quot;maxAge&quot;).value?Number($(&quot;maxAge&quot;).value):&quot;&quot;);
+ }
+ addIf(a,&quot;min_price_per_sqm_toman&quot;,$(&quot;minP&quot;).value?Number($(&quot;minP&quot;).value):&quot;&quot;);
+ addIf(a,&quot;max_price_per_sqm_toman&quot;,$(&quot;maxP&quot;).value?Number($(&quot;maxP&quot;).value):&quot;&quot;);
+ if(type===&quot;apartment-sell&quot; &amp;&amp; $(&quot;rooms&quot;).value)a.rooms=[$(&quot;rooms&quot;).value];
+ if([&quot;apartment-sell&quot;,&quot;office-sell&quot;].includes(type)){
+  if($(&quot;parking&quot;).checked)a.parking=true;if($(&quot;elevator&quot;).checked)a.elevator=true;if($(&quot;warehouse&quot;).checked)a.warehouse=true;
+ }
+ return a;
+}
+function numericValue(v){
+ if(v===null||v===undefined||v===&quot;&quot;)return null;
+ if(typeof v===&quot;number&quot;&amp;&amp;Number.isFinite(v))return v;
+ const str=String(v).replace(/[۰-۹]/g,d=&gt;&quot;۰۱۲۳۴۵۶۷۸۹&quot;.indexOf(d)).replace(/[٠-٩]/g,d=&gt;&quot;٠١٢٣٤٥٦٧٨٩&quot;.indexOf(d)).replace(/[٬,،]/g,&quot;&quot;);
+ const m=str.match(/[\d]+(?:\.[\d]+)?/);
+ return m?Number(m[0]):null;
+}
+function findArea(ad){
+ const direct=[ad.area_sqm,ad.area,ad.size_sqm,ad.size,ad.metraj,ad.sqm,ad.square_meters,ad.building_area,ad.land_area];
+ for(const v of direct){const n=numericValue(v);if(n&gt;0&amp;&amp;n&lt;100000)return n;}
+ const specs=Array.isArray(ad.specs)?ad.specs:(Array.isArray(ad.attributes)?ad.attributes:(Array.isArray(ad.details)?ad.details:[]));
+ for(const spec of specs){
+  const label=String(spec.label||spec.key||spec.title||spec.name||&quot;&quot;).replace(/\s/g,&quot;&quot;);
+  if([&quot;متراژ&quot;,&quot;زیربنا&quot;,&quot;مساحت&quot;,&quot;مساحتزمین&quot;,&quot;متراژزمین&quot;,&quot;مساحتکل&quot;].some(k=&gt;label.includes(k))){
+   const n=numericValue(spec.value??spec.text??spec.display_value);
+   if(n&gt;0&amp;&amp;n&lt;100000)return n;
+  }
+ }
+ const title=String(ad.title||&quot;&quot;);
+ const patterns=[/(\\d{2,5})\\s*متر/,/(\\d{2,5})\\s*مترمربع/];
+ for(const re of patterns){const m=title.match(re);if(m){const n=numericValue(m[1]);if(n&gt;0&amp;&amp;n&lt;100000)return n;}}
+ return null;
+}
+function findTotalPrice(ad){
+ const fields=[ad.price_toman,ad.total_price_toman,ad.price,ad.total_price,ad.price_value,ad.amount_toman];
+ for(const v of fields){const n=numericValue(v);if(n&gt;0)return n;}
+ return null;
+}
+function collectBatchAds(batch){
+ if(Array.isArray(batch))return batch;
+ for(const k of [&quot;ads&quot;,&quot;items&quot;,&quot;results&quot;,&quot;details&quot;,&quot;data&quot;])if(Array.isArray(batch?.[k]))return batch[k];
+ if(batch&amp;&amp;typeof batch===&quot;object&quot;){
+  const vals=Object.values(batch);
+  if(vals.length&amp;&amp;vals.every(x=&gt;x&amp;&amp;typeof x===&quot;object&quot;))return vals;
+ }
+ return [];
+}
+function fmtDateAgo(v){return v||&quot;زمان آگهی در داده دریافتی موجود نیست&quot;;}
+function ageDaysFromTimeAgo(value){
+ if(!value)return null;
+ const s=String(value).replace(/[۰-۹]/g,d=&gt;&quot;۰۱۲۳۴۵۶۷۸۹&quot;.indexOf(d)).replace(/[٠-٩]/g,d=&gt;&quot;٠١٢٣٤٥٦٧٨٩&quot;.indexOf(d)).replace(/ي/g,&quot;ی&quot;).replace(/ك/g,&quot;ک&quot;).trim();
+ if(/همین الان|لحظاتی|اکنون|امروز/.test(s))return 0;
+ if(/دیروز/.test(s))return 1;
+ const m=s.match(/(\d+(?:\.\d+)?)\s*(دقیقه|ساعت|روز|هفته|ماه|سال)/);
+ if(!m)return null;
+ const n=Number(m[1]),u=m[2];
+ return n*(u===&quot;دقیقه&quot;?1/1440:u===&quot;ساعت&quot;?1/24:u===&quot;روز&quot;?1:u===&quot;هفته&quot;?7:u===&quot;ماه&quot;?30:365);
+}
+function filterByPublicationRange(items){
+ const raw=$(&quot;publicationAge&quot;).value;
+ const hours=raw===&quot;&quot;?0:Number(raw||0);
+ if(!hours)return {items,unknown:0,active:false};
+ let unknown=0;
+ const kept=items.filter(ad=&gt;{
+  const days=ageDaysFromTimeAgo(ad.time_ago);
+  if(days===null){unknown++;return false;}
+  return days*24&lt;=hours;
+ });
+ return {items:kept,unknown,active:true};
+}
+function renderAds(data,details){
+ const filtered=filterByPublicationRange(data.items||[]);
+ const items=filtered.items;
+ $(&quot;resultsPanel&quot;).hidden=false;
+ if(!items.length){$(&quot;results&quot;).innerHTML=&quot;&lt;p&gt;در بازه تاریخ انتشار انتخاب‌شده آگهی قابل نمایش پیدا نشد. بازه را گسترده‌تر کنید یا تاریخ آگهی‌ها را بررسی کنید.&lt;/p&gt;&quot;+(filtered.unknown?`&lt;p class=&quot;muted&quot;&gt;زمان انتشار ${filtered.unknown} آگهی از داده دریافتی قابل تشخیص نبود و برای رعایت بازه انتخابی نمایش داده نشد.&lt;/p&gt;`:&quot;&quot;);$(&quot;valuationPanel&quot;).hidden=true;return;}
+ const enriched=items.map(x=&gt;{
+  const d=(details||[]).find(y=&gt;(y.token&amp;&amp;y.token===x.token)||(y.token_id&amp;&amp;y.token_id===x.token))||{};
+  const area=findArea(d)||findArea(x);
+  const total=findTotalPrice(x)||findTotalPrice(d);
+  const sqm=(area&gt;0&amp;&amp;total&gt;0)?total/area:null;
+  return {...x,...d,_area:area,_sqm:sqm,_total:total};
+ });
+ $(&quot;results&quot;).innerHTML=enriched.map(x=&gt;{
+  const sqm=x._sqm!=null?toman(Math.round(x._sqm)):&quot;قابل محاسبه نیست (متراژ/قیمت کامل دریافت نشد)&quot;;
+  const total=x._total!=null?toman(x._total):&quot;توافقی / اعلام نشده&quot;;
+  const flags=x.price_is_placeholder?&#x27;&lt;div class=&quot;pill&quot;&gt;قیمت احتمالا صوری یا نیازمند بررسی&lt;/div&gt;&#x27;:&quot;&quot;;
+  const url=x.url||&quot;&quot;;
+  return `&lt;article class=&quot;ad&quot;&gt;&lt;h3&gt;${safe(x.title||&quot;آگهی ملک&quot;)}&lt;/h3&gt;&lt;div class=&quot;price&quot;&gt;قیمت کل: ${safe(total)}&lt;/div&gt;&lt;div class=&quot;price&quot;&gt;قیمت هر مترمربع: ${safe(sqm)}&lt;/div&gt;&lt;div class=&quot;meta&quot;&gt;متراژ: ${safe(x._area??&quot;نامشخص&quot;)} مترمربع · زمان آگهی: ${safe(fmtDateAgo(x.time_ago))}&lt;/div&gt;&lt;div class=&quot;meta&quot;&gt;محله: ${safe(x.district||&quot;نامشخص&quot;)} · شهر: ${safe(x.city||&quot;&quot;)}&lt;/div&gt;&lt;div class=&quot;meta&quot;&gt;شناسه آگهی: ${safe(x.token||&quot;&quot;)}&lt;/div&gt;${flags}&lt;div&gt;&lt;a href=&quot;${safe(url)}&quot; target=&quot;_blank&quot; rel=&quot;noopener&quot;&gt;مشاهده آگهی در دیوار&lt;/a&gt;&lt;/div&gt;&lt;/article&gt;`;
+ }).join(&quot;&quot;);
+ if(filtered.active){$(&quot;results&quot;).insertAdjacentHTML(&quot;afterbegin&quot;,`&lt;p class=&quot;muted&quot;&gt;${enriched.length} آگهی در بازه انتشار انتخابی نمایش داده شد.${filtered.unknown?` زمان انتشار ${filtered.unknown} آگهی نامشخص بود و حذف شد.`:&quot;&quot;}&lt;/p&gt;`);}
+ const rates=enriched.map(x=&gt;x._sqm).filter(x=&gt;Number.isFinite(x)&amp;&amp;x&gt;0).sort((a,b)=&gt;a-b);
+ const area=Number($(&quot;subjectArea&quot;).value);
+ $(&quot;valuationPanel&quot;).hidden=false;
+ if(!area||!rates.length){
+  const withArea=enriched.filter(x=&gt;x._area&gt;0).length;
+  const withPrice=enriched.filter(x=&gt;x._total&gt;0).length;
+  $(&quot;valuation&quot;).innerHTML=`&lt;p&gt;&lt;b&gt;برآورد انجام نشد.&lt;/b&gt;&lt;/p&gt;&lt;p&gt;متراژ ملک هدف: ${area&gt;0?safe(area+&quot; مترمربع&quot;):&quot;وارد نشده&quot;}.&lt;/p&gt;&lt;p&gt;از ${enriched.length} آگهی، ${withArea} مورد دارای متراژ قابل تشخیص و ${withPrice} مورد دارای قیمت کل هستند؛ اما فقط ${rates.length} مورد هم‌زمان قیمت و متراژ کافی برای محاسبه قیمت هر متر دارند.&lt;/p&gt;&lt;p&gt;لطفاً متراژ ملک هدف را وارد کنید. اگر تعداد آگهی‌های قابل محاسبه صفر است، جزئیات آگهی‌ها از سرور کامل دریافت نشده یا متراژ در متن/مشخصات آگهی قابل استخراج نیست.&lt;/p&gt;`;
+ }else{
+  const median=rates.length%2?rates[(rates.length-1)/2]:(rates[rates.length/2-1]+rates[rates.length/2])/2;
+  // نرخ میانه آگهی‌ها (تومان/متر) به ماشین‌حساب تخصصی (میلیون تومان/متر) ارسال می‌شود.
+  parent.postMessage({type:&quot;divar-market-rate&quot;,pricePerSqmMillion:median/1000000,area},&quot;*&quot;);
+  const landMode=$(&quot;propertyType&quot;).value===&quot;plot-old&quot;; const activeAdjustments=landMode?[&quot;adjFrontage&quot;,&quot;adjAccess&quot;,&quot;adjZoning&quot;,&quot;adjDeed&quot;,&quot;adjLocation&quot;,&quot;adjOther&quot;]:[&quot;adjAge&quot;,&quot;adjFloor&quot;,&quot;adjDirection&quot;,&quot;adjCondition&quot;,&quot;adjParking&quot;,&quot;adjElevator&quot;,&quot;adjWarehouse&quot;,&quot;adjLocation&quot;,&quot;adjOther&quot;]; const sumPct=activeAdjustments.reduce((s,id)=&gt;s+(Number($(id)?.value)||0),0);
+  const factor=1+sumPct/100;
+  const sorted=rates;
+  const q=(p)=&gt;{const pos=(sorted.length-1)*p,lo=Math.floor(pos),hi=Math.ceil(pos);return sorted[lo]+(sorted[hi]-sorted[lo])*(pos-lo);};
+  const q1=q(.25),q3=q(.75);
+  const adjustedLow=q1*factor,adjustedMid=median*factor,adjustedHigh=q3*factor;
+  const fmtPct=(v)=&gt;(v&gt;0?&quot;+&quot;:&quot;&quot;)+v.toLocaleString(&quot;fa-IR&quot;)+&quot;٪&quot;;
+  $(&quot;valuation&quot;).innerHTML=`&lt;div class=&quot;statgrid&quot;&gt;&lt;div class=&quot;stat&quot;&gt;&lt;b&gt;${safe(toman(Math.round(q1)))}&lt;/b&gt;&lt;span&gt;چارک اول نرخ نمونه / متر&lt;/span&gt;&lt;/div&gt;&lt;div class=&quot;stat&quot;&gt;&lt;b&gt;${safe(toman(Math.round(median)))}&lt;/b&gt;&lt;span&gt;میانه نرخ نمونه / متر&lt;/span&gt;&lt;/div&gt;&lt;div class=&quot;stat&quot;&gt;&lt;b&gt;${safe(toman(Math.round(q3)))}&lt;/b&gt;&lt;span&gt;چارک سوم نرخ نمونه / متر&lt;/span&gt;&lt;/div&gt;&lt;/div&gt;&lt;p&gt;&lt;b&gt;مجموع تعدیلات واردشده:&lt;/b&gt; ${safe(fmtPct(sumPct))}&lt;/p&gt;&lt;p&gt;&lt;b&gt;ضریب تعدیل:&lt;/b&gt; ${safe(factor.toFixed(3))}&lt;/p&gt;&lt;p&gt;&lt;b&gt;نرخ میانه تعدیل‌شده هر مترمربع:&lt;/b&gt; ${safe(toman(Math.round(adjustedMid)))}&lt;/p&gt;&lt;p&gt;&lt;b&gt;برآورد میانی ملک (${area} مترمربع):&lt;/b&gt; ${safe(toman(Math.round(adjustedMid*area)))}&lt;/p&gt;&lt;p&gt;دامنه تعدیل‌شده بر مبنای چارک‌ها: ${safe(toman(Math.round(adjustedLow*area)))} تا ${safe(toman(Math.round(adjustedHigh*area)))}&lt;/p&gt;&lt;p class=&quot;muted&quot;&gt;این خروجی برآورد محاسباتی بر پایه قیمت‌های پیشنهادی آگهی‌هاست، نه قیمت معاملات قطعی و نه نظریه کارشناسی. قبل از اتکا، آگهی‌های پرت، تفاوت موقعیت دقیق، وضعیت سند، قدرالسهم، مشاعات، کیفیت ساخت و قابلیت مقایسه را بررسی کنید. اگر مجموع تعدیلات به ۱۰۰-٪ یا کمتر برسد، محاسبه معتبر نیست.&lt;/p&gt;`;
+  if(factor&lt;=0){$(&quot;valuation&quot;).innerHTML=&quot;&lt;p&gt;مجموع تعدیلات به ضریب صفر یا منفی رسیده است؛ درصدها را اصلاح کنید.&lt;/p&gt;&quot;;}
+ }
+ lastText=&quot;جستجوی دیوار\n&quot;+enriched.map(x=&gt;`${x.title||&quot;&quot;} | ${x._area??&quot;متراژ نامشخص&quot;} متر | ${x._total??&quot;توافقی&quot;} | ${x._sqm?Math.round(x._sqm):&quot;قیمت هر متر نامشخص&quot;} | ${x.time_ago||&quot;زمان نامشخص&quot;} | ${x.url||&quot;&quot;}`).join(&quot;\n&quot;);
+}
+function recalculateValuation(){
+ if(!lastSearchData){showStatus(&quot;ابتدا جستجوی آگهی‌ها را انجام دهید.&quot;);return;}
+ renderAds(lastSearchData,lastDetailCards);
+ showStatus($(&quot;status&quot;).textContent+&quot;\nبرآورد با مشخصات و تعدیلات فعلی به‌روزرسانی شد.&quot;);
+}
+$(&quot;recalcBtn&quot;).addEventListener(&quot;click&quot;,recalculateValuation);
+function renderMarket(d){
+ $(&quot;marketPanel&quot;).hidden=false;
+ const s=d.sample;
+ if(!s){$(&quot;market&quot;).innerHTML=&quot;&lt;p&gt;برای این جستجو قیمت قابل محاسبه‌ای پیدا نشد.&lt;/p&gt;&quot;;return;}
+ $(&quot;market&quot;).innerHTML=`&lt;div class=&quot;statgrid&quot;&gt;
+ &lt;div class=&quot;stat&quot;&gt;&lt;b&gt;${safe(toman(s.min_toman))}&lt;/b&gt;&lt;span&gt;کمینه&lt;/span&gt;&lt;/div&gt;
+ &lt;div class=&quot;stat&quot;&gt;&lt;b&gt;${safe(toman(s.p25_toman))}&lt;/b&gt;&lt;span&gt;چارک اول&lt;/span&gt;&lt;/div&gt;
+ &lt;div class=&quot;stat&quot;&gt;&lt;b&gt;${safe(toman(s.median_toman))}&lt;/b&gt;&lt;span&gt;میانه&lt;/span&gt;&lt;/div&gt;
+ &lt;div class=&quot;stat&quot;&gt;&lt;b&gt;${safe(toman(s.p75_toman))}&lt;/b&gt;&lt;span&gt;چارک سوم&lt;/span&gt;&lt;/div&gt;
+ &lt;div class=&quot;stat&quot;&gt;&lt;b&gt;${safe(toman(s.max_toman))}&lt;/b&gt;&lt;span&gt;بیشینه&lt;/span&gt;&lt;/div&gt;
+ &lt;div class=&quot;stat&quot;&gt;&lt;b&gt;${safe(s.priced_ads??0)}&lt;/b&gt;&lt;span&gt;تعداد قیمت‌دار&lt;/span&gt;&lt;/div&gt;&lt;/div&gt;
+ &lt;p class=&quot;muted&quot;&gt;${safe(d.enough_comparables===false?&quot;تعداد نمونه قیمت‌دار کمتر از حد توصیه‌شده سرور است.&quot;:&quot;تعداد نمونه را قبل از نتیجه‌گیری بررسی کنید.&quot;)}&lt;/p&gt;&lt;p class=&quot;muted&quot;&gt;توجه: این خلاصه عمومی بازار از ابزار جداگانه دریافت می‌شود و فیلتر تاریخ انتشار روی آن اعمال نمی‌شود؛ برآورد ملک هدف بر اساس آگهی‌های فیلترشده در بازه انتخابی محاسبه می‌شود.&lt;/p&gt;`;
+}
+
+// محله‌یابی: پیشنهادها از فهرست محله‌های خود دیوار (Divar MCP) گرفته می‌شوند.
+let districtSuggestTimer=null, districtMap=null, mapMarker=null;
+function chooseDistrict(d){
+ $(&quot;district&quot;).value=d.name||&quot;&quot;;
+ $(&quot;selectedDistrictId&quot;).value=String(d.id||&quot;&quot;);
+ $(&quot;districtSuggestions&quot;).hidden=true;
+ $(&quot;districtSuggestions&quot;).innerHTML=&quot;&quot;;
+ $(&quot;mapStatus&quot;).textContent=&quot;محله انتخاب شد: &quot;+d.name+&quot; (شناسه دیوار: &quot;+d.id+&quot;)&quot;;
+}
+async function loadDistrictSuggestions(query,fromMap=false){
+ const q=String(query||&quot;&quot;).trim();
+ if(q.length&lt;2)return [];
+ try{
+  const data=await callTool(&quot;divar_suggest&quot;,{query:q,city:$(&quot;city&quot;).value.trim()||&quot;تهران&quot;},71);
+  const items=Array.isArray(data.neighbourhoods)?data.neighbourhoods:[];
+  const box=$(&quot;districtSuggestions&quot;);
+  box.innerHTML=&quot;&quot;;
+  if(items.length){
+   items.forEach(d=&gt;{
+    const b=document.createElement(&quot;button&quot;);b.type=&quot;button&quot;;b.textContent=d.name;
+    b.addEventListener(&quot;click&quot;,()=&gt;chooseDistrict(d));box.appendChild(b);
+   });
+   box.hidden=false;
+   if(fromMap)$(&quot;mapStatus&quot;).textContent=&quot;پیشنهادهای محله دیوار را بررسی و یکی را انتخاب کنید.&quot;;
+  }else{
+   box.hidden=true;
+   if(fromMap)$(&quot;mapStatus&quot;).textContent=&quot;برای نام به‌دست‌آمده از نقشه، محله منطبق در فهرست دیوار پیدا نشد. نام محله را دستی وارد و پیشنهادها را بررسی کنید.&quot;;
+  }
+  return items;
+ }catch(e){
+  if(fromMap)$(&quot;mapStatus&quot;).textContent=&quot;دریافت پیشنهاد محله از دیوار ناموفق بود: &quot;+e.message;
+  return [];
+ }
+}
+$(&quot;district&quot;).addEventListener(&quot;input&quot;,()=&gt;{
+ $(&quot;selectedDistrictId&quot;).value=&quot;&quot;;
+ clearTimeout(districtSuggestTimer);
+ const q=$(&quot;district&quot;).value;
+ if(q.trim().length&lt;2){$(&quot;districtSuggestions&quot;).hidden=true;return;}
+ districtSuggestTimer=setTimeout(()=&gt;loadDistrictSuggestions(q),450);
+});
+$(&quot;toggleMap&quot;).addEventListener(&quot;click&quot;,()=&gt;{
+ const wrap=$(&quot;mapWrap&quot;);wrap.hidden=!wrap.hidden;
+ if(wrap.hidden)return;
+ if(typeof L===&quot;undefined&quot;){$(&quot;mapStatus&quot;).textContent=&quot;نقشه بارگذاری نشد؛ اتصال اینترنت یا دسترسی به نقشه را بررسی کنید.&quot;;return;}
+ if(!districtMap){
+  districtMap=L.map(&quot;districtMap&quot;).setView([35.7219,51.3347],12);
+  L.tileLayer(&quot;https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png&quot;,{maxZoom:19,attribution:&quot;© OpenStreetMap&quot;}).addTo(districtMap);
+  districtMap.on(&quot;click&quot;,async e=&gt;{
+   if(mapMarker)mapMarker.setLatLng(e.latlng);else mapMarker=L.marker(e.latlng).addTo(districtMap);
+   $(&quot;mapStatus&quot;).textContent=&quot;در حال تشخیص نام محدوده از روی نقشه…&quot;;
+   try{
+    const url=&quot;https://nominatim.openstreetmap.org/reverse?format=jsonv2&amp;lat=&quot;+encodeURIComponent(e.latlng.lat)+&quot;&amp;lon=&quot;+encodeURIComponent(e.latlng.lng)+&quot;&amp;zoom=16&amp;addressdetails=1&quot;;
+    const response=await fetch(url,{headers:{Accept:&quot;application/json&quot;}});
+    if(!response.ok)throw new Error(&quot;پاسخ نقشه ناموفق بود (&quot;+response.status+&quot;)&quot;);
+    const result=await response.json(), a=result.address||{};
+    const name=a.neighbourhood||a.suburb||a.quarter||a.city_district||a.residential||a.hamlet||a.town||&quot;&quot;;
+    if(!name)throw new Error(&quot;نام محله برای این نقطه از نقشه تشخیص داده نشد.&quot;);
+    $(&quot;district&quot;).value=name;
+    $(&quot;selectedDistrictId&quot;).value=&quot;&quot;;
+    $(&quot;mapStatus&quot;).textContent=&quot;محدوده شناسایی‌شده: &quot;+name+&quot;؛ در حال تطبیق با فهرست محله‌های دیوار…&quot;;
+    await loadDistrictSuggestions(name,true);
+   }catch(err){$(&quot;mapStatus&quot;).textContent=&quot;تشخیص محله ممکن نشد: &quot;+err.message+&quot;؛ می‌توانید نام محله را دستی وارد کنید.&quot;;}
+  });
+ }else{setTimeout(()=&gt;districtMap.invalidateSize(),150);}
+});
+
+$(&quot;searchBtn&quot;).addEventListener(&quot;click&quot;,async()=&gt;{
+ const btn=$(&quot;searchBtn&quot;);btn.disabled=true;$(&quot;marketPanel&quot;).hidden=true;$(&quot;resultsPanel&quot;).hidden=true;$(&quot;valuationPanel&quot;).hidden=true;
+ showStatus(&quot;در حال اتصال به دیوار و دریافت آگهی‌ها…&quot;);
+ try{
+  const args=buildArgs();
+  let data=await callTool(&quot;search_ads&quot;,args,1);
+  const allItems=[...(data.items||[])];
+  let page=1, pageNote=String(data.note||&quot;&quot;);
+  while(page&lt;5 &amp;&amp; /more pages exist|صفحه(?:‌| )?بعد|صفحات(?:‌| )?بیشتر/i.test(pageNote)){
+   page++;
+   const next=await callTool(&quot;search_ads&quot;,{...args,page},100+page);
+   const seen=new Set(allItems.map(a=&gt;a.token||a.url||a.title));
+   for(const ad of (next.items||[])){const key=ad.token||ad.url||ad.title;if(!seen.has(key)){seen.add(key);allItems.push(ad);}}
+   pageNote=String(next.note||&quot;&quot;);
+   data={...data,...next,items:allItems,returned:allItems.length,note:pageNote};
+  }
+  data={...data,items:allItems,returned:allItems.length};
+  lastSearchData=data;lastDetailCards=[];renderAds(data,[]);
+  showStatus(&quot;نتیجه اولیه دریافت شد. &quot;+(data.returned??(data.items||[]).length)+&quot; آگهی؛ در حال دریافت جزئیات…&quot;);
+  let detailCards=[];
+  const tokens=filterByPublicationRange(data.items||[]).items.map(x=&gt;x.token).filter(Boolean).slice(0,10);
+  if(tokens.length){
+   try{const batch=await callTool(&quot;get_ads_batch&quot;,{tokens},3);detailCards=collectBatchAds(batch);lastDetailCards=detailCards;renderAds(data,detailCards);}
+   catch(e){showStatus(&quot;آگهی‌ها نمایش داده شدند؛ دریافت جزئیات تکمیلی ناموفق بود: &quot;+e.message);}
+  }
+  showStatus(&quot;جستجو انجام شد. &quot;+filterByPublicationRange(data.items||[]).items.length+&quot; آگهی در بازه انتشار انتخابی نمایش داده شد (از &quot;+(data.returned??(data.items||[]).length)+&quot; آگهی دریافتی).&quot;+(data.filters_not_applied?.length?&quot;\nفیلترهای اعمال‌نشده: &quot;+data.filters_not_applied.join(&quot;، &quot;):&quot;&quot;)+(data.note?&quot;\n&quot;+data.note:&quot;&quot;));
+  try{
+   showStatus($(&quot;status&quot;).textContent+&quot;\nدر حال محاسبه خلاصه قیمت نمونه…&quot;);
+   const market=await callTool(&quot;market_price&quot;,{category:args.category,city:args.city,query:args.query,max_sample:48},4);
+   renderMarket(market);
+   const s=market.sample;
+   if(s)lastText+=&quot;\n\nخلاصه نمونه قیمت:\nکمینه: &quot;+s.min_toman+&quot;\nچارک اول: &quot;+s.p25_toman+&quot;\nمیانه: &quot;+s.median_toman+&quot;\nچارک سوم: &quot;+s.p75_toman+&quot;\nبیشینه: &quot;+s.max_toman+&quot;\nتعداد قیمت‌دار: &quot;+s.priced_ads;
+  }catch(m){showStatus($(&quot;status&quot;).textContent+&quot;\nخلاصه قیمت در دسترس نبود: &quot;+m.message);}
+ }catch(e){
+  showStatus(&quot;اتصال یا جستجو ناموفق بود.\n&quot;+e.message+&quot;\n\nاگر پیام مربوط به CORS یا Failed to fetch دیدید، ممکن است مرورگر اتصال مستقیم به سرور را محدود کرده باشد؛ در آن صورت روش جایگزین لازم است.&quot;);
+ }finally{btn.disabled=false;}
+});
+$(&quot;copyBtn&quot;).addEventListener(&quot;click&quot;,async()=&gt;{
+ try{await navigator.clipboard.writeText(lastText);showStatus($(&quot;status&quot;).textContent+&quot;\nخلاصه نتایج کپی شد.&quot;);}
+ catch(e){showStatus($(&quot;status&quot;).textContent+&quot;\nکپی خودکار ممکن نشد؛ از مرورگر اجازه کپی را فعال کنید.&quot;);}
+});
+&lt;/script&gt;
+&lt;/body&gt;
+&lt;/html&gt;" title="جستجو در دیوار"></iframe><iframe class="frame expert-frame" srcdoc="&lt;!doctype html&gt;
+&lt;html lang=&quot;fa&quot; dir=&quot;rtl&quot;&gt;
+&lt;head&gt;
+&lt;meta charset=&quot;utf-8&quot;&gt;
+&lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1, viewport-fit=cover&quot;&gt;
+&lt;title&gt;ارزیابی تخصصی آپارتمان&lt;/title&gt;
+&lt;meta name=&quot;claude:search&quot; content=&quot;برنامه ارزیابی قیمت آپارتمان. بخش اول: ضریب کاهشی قدمت بنا و تبدیل قیمت هر مترمربع آپارتمان قدیمی به معادل نوساز. Apartment age depreciation calculator in Persian.&quot;&gt;
+&lt;link href=&quot;https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;600;800&amp;display=swap&quot; rel=&quot;stylesheet&quot;&gt;
+&lt;style&gt;
+:root{color-scheme:light;--bg:#eef1f2;--card:#fff;--ink:#17262d;--mute:#5a6c74;--line:#cbd5d9;--acc:#0f6b6e;--on:#fff;--hi:#d5eceb;--bad:#a3341f;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=&quot;light&quot;]){color-scheme:dark;--bg:#101a1e;--card:#18262c;--ink:#e5eef0;--mute:#9bb0b7;--line:#33474f;--acc:#62c4c2;--on:#08282a;--hi:#1f4245;--bad:#ff9a84}}
+:root[data-theme=&quot;dark&quot;]{color-scheme:dark;--bg:#101a1e;--card:#18262c;--ink:#e5eef0;--mute:#9bb0b7;--line:#33474f;--acc:#62c4c2;--on:#08282a;--hi:#1f4245;--bad:#ff9a84}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.8 Vazirmatn,Tahoma,sans-serif}
+main{max-width:560px;margin:auto;padding:16px}
+h1{font-size:1.4rem;margin:0 0 12px}
+nav{display:flex;gap:6px;border-bottom:2px solid var(--line);margin-bottom:16px}
+nav button{font:inherit;background:none;border:0;cursor:pointer;padding:6px 10px;font-size:.9rem;color:var(--mute)}
+nav span{padding:6px 10px;font-size:.9rem;color:var(--mute)}
+nav button.on{color:var(--acc);font-weight:800;border-bottom:3px solid var(--acc);margin-bottom:-2px}
+label{display:block;font-weight:600;margin:12px 0 4px}
+input{width:100%;font:inherit;font-size:1.15rem;padding:10px 12px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink)}
+input:focus-visible,summary:focus-visible{outline:3px solid var(--acc);outline-offset:1px}
+.hint{color:var(--mute);font-size:.85rem;min-height:1.5em}
+.result{background:var(--acc);color:var(--on);border-radius:12px;padding:16px;margin:16px 0}
+.result b{display:block;font-size:2rem;font-weight:800}
+.steps{background:var(--card);border-radius:10px;padding:10px 14px}
+.steps div{display:flex;justify-content:space-between;gap:12px;padding:4px 0}
+#err{color:var(--bad);font-weight:600}
+details{margin-top:16px}
+summary{cursor:pointer;font-weight:600}
+table{width:100%;border-collapse:collapse;background:var(--card);text-align:center;margin-top:8px}
+th,td{border:1px solid var(--line);padding:3px}
+tr.sel{background:var(--hi);font-weight:800}
+select{width:100%;font:inherit;padding:9px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink)}
+h2{font-size:1.05rem;margin:22px 0 4px;border-bottom:1px solid var(--line)}
+.chk{display:flex;flex-wrap:wrap;gap:4px 14px}.chk label{font-weight:400;margin:4px 0}.chk input{width:auto}
+.c{display:grid;grid-template-columns:1fr 92px;gap:8px;align-items:center;padding:3px 0}.c input{padding:4px 8px;font-size:1rem;direction:ltr}
+.btn{font:inherit;margin-top:8px;padding:6px 12px;border:1px solid var(--acc);border-radius:8px;background:none;color:var(--acc);cursor:pointer}
+[hidden]{display:none!important}
+#s3{--ac:var(--acc);font-size:15px}#s3 h2{border-bottom:3px solid var(--ac)}#s3 .g{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:8px}
+#s3 label{font-size:13px;margin:4px 0}#s3 input,#s3 select,#s3 textarea,#s3 button{font:inherit;width:100%;padding:6px 8px;border:1px solid var(--line);border-radius:6px;background:var(--card);color:var(--ink)}
+#s3 button{background:var(--ac);color:var(--on);border:0;cursor:pointer;margin-top:8px}#s3 .w{overflow-x:auto}#s3 table{font-size:13px}#s3 td,#s3 th{border:0;border-bottom:1px solid var(--line);padding:4px 8px;white-space:nowrap;text-align:right}#s3 td button{margin:0;padding:0 8px}
+#s3 output{display:block;background:var(--card);border-inline-start:5px solid var(--ac);padding:10px;margin-top:10px}
+#s3 .ck{display:flex;flex-wrap:wrap;gap:12px}#s3 input[type=checkbox]{width:auto}#s3 svg{width:100%;background:var(--card);direction:ltr}#s3 svg text{fill:var(--ink);font-size:11px}#s3 a{color:var(--ac)}
+.box{border:2px solid var(--b);background:var(--t);border-radius:12px;padding:0 12px 14px;margin-top:16px}.box h2{color:var(--b);border-color:var(--b)}
+.subj{--b:#0f6b6e;--t:#dcefee}.comp{--b:#96590a;--t:#fbefd9}
+@media(prefers-color-scheme:dark){:root:not([data-theme=&quot;light&quot;]) .subj{--b:#62c4c2;--t:#132f32}:root:not([data-theme=&quot;light&quot;]) .comp{--b:#e8b25a;--t:#33270f}}
+:root[data-theme=&quot;dark&quot;] .subj{--b:#62c4c2;--t:#132f32}:root[data-theme=&quot;dark&quot;] .comp{--b:#e8b25a;--t:#33270f}
+
+html,body{min-height:100%;} main{padding-bottom:30px}
+.comp{display:none!important}
+#marketSource{margin:10px 0;padding:10px;border:1px solid #cbded4;border-radius:10px;background:#eef7f2;color:#23483a;font-size:13px}
+&lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+&lt;main&gt;
+&lt;h1&gt;ارزیابی قیمت آپارتمان&lt;/h1&gt;
+&lt;nav&gt;&lt;button type=&quot;button&quot; data-t=&quot;s2&quot; class=&quot;on&quot;&gt;ارزیابی آپارتمان&lt;/button&gt;&lt;button type=&quot;button&quot; data-t=&quot;s1&quot;&gt;ماشین‌حساب قدمت&lt;/button&gt;&lt;/nav&gt;
+
+&lt;section id=&quot;s2&quot;&gt;
+&lt;div class=&quot;box subj&quot;&gt;&lt;h2&gt;مشخصات آپارتمان مورد ارزیابی&lt;/h2&gt;&lt;div id=&quot;form&quot;&gt;&lt;/div&gt;
+&lt;label&gt;مشاعات و امکانات مشترک&lt;/label&gt;&lt;div class=&quot;chk&quot; id=&quot;am&quot;&gt;&lt;/div&gt;&lt;p id=&quot;marketSource&quot;&gt;قیمت مبنا پس از جستجوی آگهی‌های مشابه دیوار، به‌صورت خودکار از میانه قیمت هر مترمربع دریافت می‌شود.&lt;/p&gt;
+&lt;/div&gt;&lt;div class=&quot;box comp&quot; aria-hidden=&quot;true&quot;&gt;&lt;h2&gt;آپارتمان مشابه (قیمت مبنا)&lt;/h2&gt;&lt;div id=&quot;base&quot;&gt;&lt;/div&gt;&lt;/div&gt;
+&lt;h2&gt;ضرایب (درصد)&lt;/h2&gt;&lt;p class=&quot;hint&quot;&gt;عدد کم‌رنگ پیشنهاد برنامه است. برای تغییر، عدد دلخواه را بنویسید (منفی = کاهنده).&lt;/p&gt;&lt;div id=&quot;co&quot;&gt;&lt;/div&gt;
+&lt;button type=&quot;button&quot; class=&quot;btn&quot; id=&quot;add&quot;&gt;افزودن ضریب دیگر&lt;/button&gt;
+&lt;div class=&quot;result&quot; aria-live=&quot;polite&quot;&gt;قیمت کل آپارتمان&lt;b id=&quot;total&quot;&gt;—&lt;/b&gt;&lt;span&gt;میلیون تومان&lt;/span&gt;&lt;/div&gt;
+&lt;div class=&quot;steps&quot; id=&quot;sum&quot;&gt;&lt;/div&gt;&lt;p id=&quot;warn&quot; class=&quot;hint&quot;&gt;&lt;/p&gt;
+&lt;/section&gt;
+&lt;section id=&quot;s1&quot; hidden&gt;
+&lt;label for=&quot;price&quot;&gt;قیمت هر مترمربع آپارتمان مشابه (میلیون تومان)&lt;/label&gt;
+&lt;input id=&quot;price&quot; inputmode=&quot;numeric&quot; autocomplete=&quot;off&quot;&gt;
+&lt;div class=&quot;hint&quot; id=&quot;priceHint&quot;&gt;&lt;/div&gt;
+&lt;label for=&quot;age&quot;&gt;قدمت آن آپارتمان (سال)&lt;/label&gt;
+&lt;input id=&quot;age&quot; inputmode=&quot;numeric&quot; autocomplete=&quot;off&quot;&gt;
+&lt;div id=&quot;manualBox&quot; hidden&gt;
+&lt;label for=&quot;manual&quot;&gt;ضریب کاهش (خارج از جدول، به تشخیص کارشناس)&lt;/label&gt;
+&lt;input id=&quot;manual&quot; inputmode=&quot;decimal&quot; autocomplete=&quot;off&quot;&gt;
+&lt;/div&gt;
+&lt;p id=&quot;err&quot; role=&quot;alert&quot;&gt;&lt;/p&gt;
+&lt;div class=&quot;result&quot; aria-live=&quot;polite&quot;&gt;قیمت معادل هر مترمربع نوساز&lt;b id=&quot;newPrice&quot;&gt;—&lt;/b&gt;&lt;span&gt;میلیون تومان&lt;/span&gt;&lt;/div&gt;
+&lt;div class=&quot;steps&quot;&gt;
+&lt;div&gt;&lt;span&gt;ضریب کاهش قدمت&lt;/span&gt;&lt;strong id=&quot;coef&quot;&gt;—&lt;/strong&gt;&lt;/div&gt;
+&lt;div&gt;&lt;span&gt;درصد کاهش کل&lt;/span&gt;&lt;strong id=&quot;drop&quot;&gt;—&lt;/strong&gt;&lt;/div&gt;
+&lt;div&gt;&lt;span&gt;تفاوت با نوساز (هر مترمربع)&lt;/span&gt;&lt;strong id=&quot;diff&quot;&gt;—&lt;/strong&gt;&lt;/div&gt;
+&lt;div&gt;&lt;span&gt;فرمول&lt;/span&gt;&lt;span&gt;قیمت مشابه ÷ ضریب&lt;/span&gt;&lt;/div&gt;
+&lt;/div&gt;
+&lt;details&gt;&lt;summary&gt;جدول ۴-۱۶: ضرایب کاهش قدمت&lt;/summary&gt;
+&lt;table&gt;&lt;thead&gt;&lt;tr&gt;&lt;th&gt;قدمت (سال)&lt;/th&gt;&lt;th&gt;ضریب&lt;/th&gt;&lt;/tr&gt;&lt;/thead&gt;&lt;tbody id=&quot;tb&quot;&gt;&lt;/tbody&gt;&lt;/table&gt;&lt;/details&gt;
+&lt;/section&gt;
+
+&lt;/main&gt;
+&lt;script&gt;
+const K=[.95,.93,.91,.89,.87,.85,.8325,.815,.7975,.78,.7625,.745,.7275,.71,.695,.68,.665,.65,.635,.62,.605,.59,.58,.57,.56,.55,.54,.53,.52];
+const T={};K.forEach((k,i)=&gt;T[i+2]=k);
+const $=id=&gt;document.getElementById(id);
+const en=s=&gt;s.replace(/[۰-۹]/g,d=&gt;&#x27;۰۱۲۳۴۵۶۷۸۹&#x27;.indexOf(d)).replace(/[٠-٩]/g,d=&gt;&#x27;٠١٢٣٤٥٦٧٨٩&#x27;.indexOf(d)).replace(/[٫\/]/g,&#x27;.&#x27;).replace(/[,٬،\s]/g,&#x27;&#x27;);
+const fa=(n,d=0)=&gt;n.toLocaleString(&#x27;fa-IR&#x27;,{maximumFractionDigits:d});
+for(const a in T){const r=$(&#x27;tb&#x27;).insertRow();r.id=&#x27;r&#x27;+a;r.insertCell().textContent=fa(+a);r.insertCell().textContent=fa(T[a],4);}
+const state={}; // shared with later sections
+let lastAge=null;
+function calc(){
+  const p=Number(en($(&#x27;price&#x27;).value)), as=en($(&#x27;age&#x27;).value), a=Number(as);
+  const okAge=as!==&#x27;&#x27;&amp;&amp;Number.isInteger(a)&amp;&amp;a&gt;=0;
+  const out=okAge&amp;&amp;!(a in T);
+  $(&#x27;manualBox&#x27;).hidden=!out;
+  if(a!==lastAge){lastAge=a;$(&#x27;manual&#x27;).value=out&amp;&amp;a&lt;2?&#x27;1&#x27;:&#x27;&#x27;;}
+  const k=!okAge?NaN:out?Number(en($(&#x27;manual&#x27;).value)):T[a];
+  let err=&#x27;&#x27;;
+  if(as!==&#x27;&#x27;&amp;&amp;!okAge)err=&#x27;قدمت را به سال کامل و بدون اعشار وارد کنید.&#x27;;
+  else if($(&#x27;price&#x27;).value&amp;&amp;!(p&gt;0))err=&#x27;قیمت را فقط با عدد وارد کنید.&#x27;;
+  else if(out&amp;&amp;!(k&gt;0&amp;&amp;k&lt;=1))err=&#x27;جدول فقط ۲ تا ۳۰ سال را دارد؛ ضریبی بین صفر و یک وارد کنید.&#x27;;
+  $(&#x27;err&#x27;).textContent=err;
+  $(&#x27;priceHint&#x27;).textContent=p&gt;0?fa(p,3)+&#x27; میلیون تومان&#x27;:&#x27;&#x27;;
+  const okK=k&gt;0&amp;&amp;k&lt;=1, ok=okK&amp;&amp;p&gt;0&amp;&amp;!err;
+  $(&#x27;coef&#x27;).textContent=okK?fa(k,4):&#x27;—&#x27;;
+  $(&#x27;drop&#x27;).textContent=okK?fa((1-k)*100,2)+&#x27;٪&#x27;:&#x27;—&#x27;;
+  $(&#x27;newPrice&#x27;).textContent=ok?fa(p/k,3):&#x27;—&#x27;;
+  $(&#x27;diff&#x27;).textContent=ok?fa(p/k-p,3)+&#x27; میلیون تومان&#x27;:&#x27;—&#x27;;
+  state.newPrice=ok?p/k:null;
+  document.querySelectorAll(&#x27;tr.sel&#x27;).forEach(r=&gt;r.classList.remove(&#x27;sel&#x27;));
+  if(okAge&amp;&amp;a in T)$(&#x27;r&#x27;+a).classList.add(&#x27;sel&#x27;);
+}
+[&#x27;price&#x27;,&#x27;age&#x27;,&#x27;manual&#x27;].forEach(id=&gt;$(id).addEventListener(&#x27;input&#x27;,calc));
+&lt;/script&gt;
+&lt;script&gt;
+const O=s=&gt;s.split(&#x27;|&#x27;).map(x=&gt;x.split(&#x27;:&#x27;));
+const F=[[&#x27;area&#x27;,&#x27;مساحت آپارتمان (مترمربع)&#x27;],[&#x27;dup&#x27;,&#x27;مساحت طبقه دوبلکس (مترمربع)&#x27;],[&#x27;yrs&#x27;,&#x27;قدمت (سال)&#x27;],
+[&#x27;deed&#x27;,&#x27;نوع سند&#x27;,&#x27;طلق:0|موقوفه آستان قدس:-10|موقوفه اداره اوقاف:-15|موقوفه معتبر:-20|سایر موقوفه‌ها:-25|قولنامه‌ای و سند عادی:-30&#x27;],
+[&#x27;own&#x27;,&#x27;میزان مالکیت&#x27;,&#x27;شش‌دانگ:0|مشاع معلوم:-10|مشاع غیرمعلوم، کمتر از ۱۰ شریک:-20|مشاع غیرمعلوم، بیش از ۱۰ شریک:-30&#x27;],
+[&#x27;dir&#x27;,&#x27;جهت واحد&#x27;,&#x27;شمالی:0|جنوبی:5|شرقی:-5|غربی:-10|جنوب شرقی:5|جنوب غربی:2|شمال شرقی:0|شمال غربی:-2&#x27;],
+[&#x27;sides&#x27;,&#x27;تعداد بر&#x27;,&#x27;یک بر:0|دو بر شمالی:7.5|دو بر جنوبی:12.5|سه بر:12.5|چهار بر:17.5&#x27;],
+[&#x27;ceil&#x27;,&#x27;ارتفاع سقف (متر)&#x27;],[&#x27;view&#x27;,&#x27;دید&#x27;,&#x27;معمولی:0|کوهستان:8|پارک:4|فضای باز و ابدی:2&#x27;],
+[&#x27;pn&#x27;,&#x27;تعداد پارکینگ (صفر = ندارد)&#x27;],[&#x27;pt&#x27;,&#x27;نوع پارکینگ&#x27;,&#x27;عادی:1|مزاحم:0.55|مزاحم‌دار:0.575|مزاحم و مزاحم‌دار منضم:0.675|مشاعی:0.75&#x27;],[&#x27;pf&#x27;,&#x27;طبقه پارکینگ (همکف ۰، زیرزمین منفی)&#x27;],
+[&#x27;has&#x27;,&#x27;انباری&#x27;,&#x27;دارد:1|ندارد:0&#x27;],[&#x27;sa&#x27;,&#x27;مساحت انباری (مترمربع)&#x27;],[&#x27;sf&#x27;,&#x27;طبقه انباری&#x27;,&#x27;همکف:0|منفی یک:-5|منفی دو و پایین‌تر:-10|بام:-10&#x27;],
+[&#x27;tot&#x27;,&#x27;تعداد طبقات ساختمان&#x27;],[&#x27;fl&#x27;,&#x27;طبقه وقوع آپارتمان (همکف ۰)&#x27;],[&#x27;un&#x27;,&#x27;تعداد واحد در هر طبقه&#x27;],
+[&#x27;lift&#x27;,&#x27;آسانسور&#x27;,&#x27;دارد:1|ندارد:0&#x27;],[&#x27;yard&#x27;,&#x27;مساحت حیاط اختصاصی (مترمربع)&#x27;],
+[&#x27;q&#x27;,&#x27;کیفیت ساخت&#x27;,&#x27;متوسط:0|خوب:5|لوکس:10|سوپرلوکس:15&#x27;]];
+const B=[[&#x27;bp&#x27;,&#x27;قیمت هر مترمربع آپارتمان نوساز مشابه (میلیون تومان)&#x27;],[&#x27;cf&#x27;,&#x27;طبقه آپارتمان مشابه (همکف ۰)&#x27;],[&#x27;pk&#x27;,&#x27;ارزش یک پارکینگ عرفی (میلیون تومان)&#x27;],[&#x27;pr&#x27;,&#x27;تعداد پارکینگ عرفی هر واحد&#x27;],[&#x27;sp&#x27;,&#x27;ارزش انباری مازاد (درصد قیمت مترمربع)&#x27;]];
+const DEF={};
+const field=([id,t,o])=&gt;`&lt;label for=&quot;f_${id}&quot;&gt;${t}&lt;/label&gt;`+(o?`&lt;select id=&quot;f_${id}&quot;&gt;${O(o).map(([n,v])=&gt;`&lt;option&gt;${n}&lt;/option&gt;`).join(&#x27;&#x27;)}&lt;/select&gt;`:`&lt;input id=&quot;f_${id}&quot; inputmode=&quot;text&quot;&gt;`);
+$(&#x27;form&#x27;).innerHTML=F.map(field).join(&#x27;&#x27;);$(&#x27;base&#x27;).innerHTML=B.map(field).join(&#x27;&#x27;);
+const AM=[&#x27;روف گاردن&#x27;,&#x27;سالن ورزشی&#x27;,&#x27;سالن ماساژ&#x27;,&#x27;سالن بازی&#x27;,&#x27;استخر&#x27;,&#x27;سونا&#x27;];
+$(&#x27;am&#x27;).innerHTML=AM.map(n=&gt;`&lt;label&gt;&lt;input type=&quot;checkbox&quot;&gt; ${n}&lt;/label&gt;`).join(&#x27;&#x27;);
+const C=[[&#x27;deed&#x27;,&#x27;نوع مالکیت (سند)&#x27;],[&#x27;own&#x27;,&#x27;میزان مالکیت&#x27;],[&#x27;ar&#x27;,&#x27;مساحت مبنا&#x27;],[&#x27;age&#x27;,&#x27;سن بنا (جدول ۴-۱۶)&#x27;],[&#x27;dir&#x27;,&#x27;جهت&#x27;],[&#x27;sides&#x27;,&#x27;تعداد بر&#x27;],[&#x27;ceil&#x27;,&#x27;ارتفاع سقف&#x27;],[&#x27;view&#x27;,&#x27;دید&#x27;],[&#x27;good&#x27;,&#x27;مجاورت مطلوب&#x27;],[&#x27;bad&#x27;,&#x27;مجاورت نامطلوب&#x27;],[&#x27;pf&#x27;,&#x27;طبقه پارکینگ&#x27;],[&#x27;sf&#x27;,&#x27;طبقه انباری&#x27;],[&#x27;un&#x27;,&#x27;تعداد واحد در طبقه&#x27;],[&#x27;fl&#x27;,&#x27;طبقه وقوع&#x27;],[&#x27;am&#x27;,&#x27;مشاعات و امکانات&#x27;],[&#x27;q&#x27;,&#x27;کیفیت ساخت&#x27;],[&#x27;brand&#x27;,&#x27;برند سازنده&#x27;],[&#x27;plan&#x27;,&#x27;معماری و نقشه داخلی&#x27;],[&#x27;liq&#x27;,&#x27;نقدشوندگی&#x27;]];
+const row=(id,t)=&gt;`&lt;div class=&quot;c&quot;&gt;${t}&lt;input id=&quot;c_${id}&quot; inputmode=&quot;text&quot;&gt;&lt;/div&gt;`;
+$(&#x27;co&#x27;).innerHTML=C.map(c=&gt;row(...c)).join(&#x27;&#x27;);
+const num=id=&gt;{const s=en($(&#x27;f_&#x27;+id).value).replace(&#x27;−&#x27;,&#x27;-&#x27;);return s===&#x27;&#x27;?0:Number(s)};
+let n=0;
+$(&#x27;add&#x27;).onclick=()=&gt;{const i=&#x27;x&#x27;+(++n);C.push([i]);$(&#x27;co&#x27;).insertAdjacentHTML(&#x27;beforeend&#x27;,row(i,&#x27;&lt;input aria-label=&quot;عنوان ضریب&quot;&gt;&#x27;))};
+function val(){
+ const area=num(&#x27;area&#x27;)+num(&#x27;dup&#x27;),bp=num(&#x27;bp&#x27;),yrs=num(&#x27;yrs&#x27;),fl=num(&#x27;fl&#x27;),tot=num(&#x27;tot&#x27;),d=fl-num(&#x27;cf&#x27;);
+ const lift=num(&#x27;lift&#x27;),pn=num(&#x27;pn&#x27;),has=num(&#x27;has&#x27;),am=$(&#x27;am&#x27;).querySelectorAll(&#x27;:checked&#x27;).length;
+ const rate=!lift?-5:tot&gt;12?2.5:tot&gt;5?2.1:1.75;
+ const A={deed:num(&#x27;deed&#x27;),own:num(&#x27;own&#x27;),dir:num(&#x27;dir&#x27;),sides:num(&#x27;sides&#x27;),view:num(&#x27;view&#x27;),q:num(&#x27;q&#x27;),
+ age:$(&#x27;f_yrs&#x27;).value&amp;&amp;T[yrs]?(T[yrs]-1)*100:0,
+ ceil:num(&#x27;ceil&#x27;)&gt;5.6?20:num(&#x27;ceil&#x27;)&gt;2.8?10:0,
+ pf:pn?-2*Math.abs(num(&#x27;pf&#x27;)):0,sf:has?num(&#x27;sf&#x27;):0,
+ un:num(&#x27;un&#x27;)===1?5:num(&#x27;un&#x27;)&gt;2?-5:0,
+ fl:$(&#x27;f_fl&#x27;).value?d*rate:0,am:am&gt;4?20:am&gt;2?15:am?10:0};
+ let sum=0,bad=false;
+ C.forEach(([id])=&gt;{const e=$(&#x27;c_&#x27;+id),a=+(A[id]||0).toFixed(2);const s=en(e.value).replace(&#x27;−&#x27;,&#x27;-&#x27;),v=s===&#x27;&#x27;?a:Number(s);if(!isFinite(v))bad=true;else sum+=v});
+ const pk=num(&#x27;pk&#x27;),pr=num(&#x27;pr&#x27;),k=num(&#x27;pt&#x27;);
+ let park=0;
+ if(pn&lt;pr)park=pn===0?-1.75*pr*pk:(pn*(k-1)-1.5*(pr-pn))*pk;
+ else park=(pr*(k-1)+(pn-pr)*0.7*k)*pk;
+ const stor=has?Math.max(0,num(&#x27;sa&#x27;)-0.03*area)*bp*num(&#x27;sp&#x27;)/100:0;
+ const yard=num(&#x27;yard&#x27;)*0.1*bp;
+ const main=area*bp*(1+sum/100),total=main+park+stor+yard;
+ const invalid=bad||[...F,...B].some(([id,,o])=&gt;!o&amp;&amp;!isFinite(num(id)));
+ const ok=!invalid&amp;&amp;area&gt;0&amp;&amp;bp&gt;0&amp;&amp;total&gt;0;
+ $(&#x27;total&#x27;).textContent=ok?fa(total,3):&#x27;—&#x27;;
+ $(&#x27;sum&#x27;).innerHTML=ok?[[&#x27;جمع ضرایب&#x27;,fa(sum,2)+&#x27;٪&#x27;],[&#x27;ارزش واحد با اعمال ضرایب&#x27;,fa(main,3)],[&#x27;تعدیل پارکینگ&#x27;,fa(park,3)],[&#x27;انباری مازاد&#x27;,fa(stor,3)],[&#x27;حیاط اختصاصی&#x27;,fa(yard,3)],[&#x27;ارزش هر مترمربع&#x27;,fa(total/area,3)]].map(([a,b])=&gt;`&lt;div&gt;&lt;span&gt;${a}&lt;/span&gt;&lt;strong dir=&quot;ltr&quot;&gt;${b}&lt;/strong&gt;&lt;/div&gt;`).join(&#x27;&#x27;):&#x27;&#x27;;
+ const w=[];
+ if(invalid)w.push(&#x27;یکی از خانه‌ها عدد معتبر نیست.&#x27;);else if(!ok)w.push(&#x27;مساحت و قیمت مبنا را وارد کنید.&#x27;);
+ if(!pk&amp;&amp;(pn!==pr||k!==1))w.push(&#x27;ارزش پارکینگ عرفی وارد نشده و تعدیل پارکینگ حساب نشده است.&#x27;);
+ if(yrs&gt;30||($(&#x27;f_yrs&#x27;).value&amp;&amp;yrs&lt;2))w.push(&#x27;قدمت خارج از جدول است؛ ضریب سن را دستی وارد کنید.&#x27;);
+ $(&#x27;warn&#x27;).textContent=w.join(&#x27; &#x27;);
+}
+$(&#x27;s2&#x27;).addEventListener(&#x27;input&#x27;,val);$(&#x27;s2&#x27;).addEventListener(&#x27;change&#x27;,val);
+function sendExpertTarget(){
+ const value=id=&gt;{const e=$(&#x27;f_&#x27;+id);return e?Number(en(e.value))||0:0;};
+ const labels={dir:$(&#x27;f_dir&#x27;).selectedOptions?.[0]?.textContent||&#x27;&#x27;,q:$(&#x27;f_q&#x27;).selectedOptions?.[0]?.textContent||&#x27;&#x27;};
+ const adjustments={};
+ [&#x27;age&#x27;,&#x27;fl&#x27;,&#x27;dir&#x27;,&#x27;q&#x27;,&#x27;pf&#x27;,&#x27;sf&#x27;,&#x27;liq&#x27;].forEach(k=&gt;{const e=$(&#x27;c_&#x27;+k);if(e){const raw=en(e.value).replace(&#x27;−&#x27;,&#x27;-&#x27;);adjustments[&#x27;c_&#x27;+k]=raw===&#x27;&#x27;?(Number(e.placeholder)||0):Number(raw)||0;}});
+ const payload={area:value(&#x27;area&#x27;)+value(&#x27;dup&#x27;),yrs:value(&#x27;yrs&#x27;),fl:value(&#x27;fl&#x27;),tot:value(&#x27;tot&#x27;),dirLabel:labels.dir,qLabel:labels.q,pn:value(&#x27;pn&#x27;),lift:value(&#x27;lift&#x27;),has:value(&#x27;has&#x27;),adjustments};
+ parent.postMessage({type:&#x27;expert-target&#x27;,payload},&#x27;*&#x27;);
+}
+$(&#x27;s2&#x27;).addEventListener(&#x27;input&#x27;,sendExpertTarget);$(&#x27;s2&#x27;).addEventListener(&#x27;change&#x27;,sendExpertTarget);
+window.addEventListener(&#x27;message&#x27;,ev=&gt;{const m=ev.data||{};if(m.type!==&#x27;divar-market-rate&#x27;||!(m.pricePerSqmMillion&gt;0))return;
+ $(&#x27;f_bp&#x27;).value=String(m.pricePerSqmMillion);$(&#x27;cf&#x27;).value=&#x27;0&#x27;;val();
+ $(&#x27;marketSource&#x27;).textContent=&#x27;قیمت مبنا از میانه &#x27;+fa(m.pricePerSqmMillion,3)+&#x27; میلیون تومان برای هر مترمربع، بر اساس آگهی‌های قابل محاسبه دیوار دریافت شد. پس از اصلاح تعدیلات، محاسبه با همین مبنا به‌روزرسانی می‌شود.&#x27;;
+});
+sendExpertTarget();
+document.querySelectorAll(&#x27;nav button&#x27;).forEach(b=&gt;b.onclick=()=&gt;document.querySelectorAll(&#x27;nav button&#x27;).forEach(x=&gt;{x.classList.toggle(&#x27;on&#x27;,x===b);$(x.dataset.t).hidden=x!==b}));
+const sep=e=&gt;{const el=e.target,clean=s=&gt;en(s).replace(/[^\d.]/g,&#x27;&#x27;);const after=clean(el.value.slice(el.selectionStart)).length,[i,...d]=clean(el.value).split(&#x27;.&#x27;);el.value=(i?fa(Number(i)):d.length?&#x27;۰&#x27;:&#x27;&#x27;)+(d.length?&#x27;٫&#x27;+d.join(&#x27;&#x27;).replace(/\d/g,x=&gt;&#x27;۰۱۲۳۴۵۶۷۸۹&#x27;[x]):&#x27;&#x27;);let p=el.value.length,c=0;while(p&gt;0&amp;&amp;c&lt;after){p--;if(/[۰-۹٫]/.test(el.value[p]))c++}el.setSelectionRange(p,p)};
+[&#x27;price&#x27;,&#x27;f_bp&#x27;,&#x27;f_pk&#x27;].forEach(id=&gt;$(id).addEventListener(&#x27;input&#x27;,sep));
+val();
+&lt;/script&gt;
+
+&lt;/body&gt;
+&lt;/html&gt;
+" title="ارزیابی تخصصی آپارتمان"></iframe></main><script>
+window.addEventListener('message',function(ev){
+ const frames=document.querySelectorAll('iframe');const d=ev.data||{};
+ if(d.type==='expert-target'&&frames[0])frames[0].contentWindow.postMessage(d,'*');
+ if(d.type==='divar-market-rate'&&frames[1])frames[1].contentWindow.postMessage(d,'*');
+});
+</script></body></html>
